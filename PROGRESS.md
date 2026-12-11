@@ -15,13 +15,23 @@ Phase 7 (Full Audit) — Phase 0-6 সম্পন্ন; চূড়ান্�
 | JSONC parser + schema | Tested | tests/config.rs 10 tests; line/column সহ error |
 | Format engine | Tested | unit + tests/format.rs; `{name}`, `{?}{/}`, `{{`, warning নিয়ম |
 | Renderer | Tested | tests/render.rs; logo merge, stacked, NO_COLOR, --pipe, SIGPIPE→0 |
-| Logo catalog | Implemented | 63 builtin assets cover popular Linux distributions and OS families; canonical names win over aliases; completions and docs updated |
+| Logo catalog | Implemented (build/test pending) | 534 unique named assets; 57 curated entries + 477 generated compile-time entries; per-logo palettes; ASCII-safe offline embedding |
 | Security hardening | Tested | tests/security.rs 10 tests; escape sanitize, FIFO refusal, bounded reads, env -i run |
 | Quality gate | Verified | `cargo fmt --check` + `cargo clippy --all-targets -- -D warnings` + `cargo test` (109 passed) + release build + 3 smoke runs — সব পাস |
 | CI file | Implemented | .github/workflows/ci.yml (fmt/clippy/test/4 cross targets/4 containers) — push নিষেধ তাই চালানো যায়নি |
 | Fuzz targets | Implemented | fuzz/fuzz_targets 5টি; cargo-fuzz/nightly container-এ চালাতে হবে → BLOCKERS.md |
 | Release packaging | Verified | `scripts/package.sh --test` → tarball extract করে 109/109 test পাস; `scripts/deb.sh` → `dpkg-deb --contents` OK, packaged binary run = text+JSON output ঠিক, md5sums ALL OK; `dist/SHA256SUMS` = `sha256sum -c` 6/6 OK |
 | .deb verification battery | Verified | `scripts/deb_test.sh` → 35/35 PASS: dpkg-deb info/contents/tar, ar layout, control fields, md5sums vs data, modes 0644/0755, binary byte-identity with musl artifact, static-pie, text/JSON/exit codes/env -i/SIGPIPE/NO_COLOR। root-নির্ভর ধাপ (dpkg -i) নেই — এই প্যাকেজে maintainer script-ই নেই |
+
+## Logo collection refresh (2026-12-12)
+
+- Replaced the temporary generic-monogram experiment with the 534 individually named distro/OS artwork files.
+- Removed six builtin entries that reused the generic unknown logo.
+- Added 477 generated compile-time builtin entries alongside 57 curated entries.
+- Added per-logo nine-slot palette data from Fastfetch's pinned builtin definitions.
+- Added build-time ASCII conversion and full-coverage/unique-art validation.
+- Split the duplicate Elbrus and OS Elbrus variants with a distinct wordmark treatment.
+- Source changes are on a feature branch; build, tests and rendered-terminal review are still pending.
 
 ## চলমান কাজ
 Release packaging সম্পন্ন: src tarball+zip (self-sufficient), amd64 .deb, checksums। বাকি: Full Audit #1/#2 + চূড়ান্ত রিপোর্ট (section 31)।

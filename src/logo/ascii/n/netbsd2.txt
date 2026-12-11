@@ -1,11 +1,20 @@
-$4     o~~~~~~~~~~~~~~~~~~o
-$1     $1| $2*$3*   $3*$2*  |
-$1     $1|  $2%$3% $3%$2%   |
-$1     $1| $2= $2# $2# $2=  |
-$1     $1|   $3*     $3*    |
-$1     $1|   $2+     $2+    |
-$1     $1|$3@$2+ $2% $2+$3@ |
-$1     $1|$2@ $2X$3+$2X $2@ |
-$4     o~~~~~~~~~~~~~~~~~~o
-$2          NETBSD2      
-$3       + RUSTFETCH +   
+                                  __,gnnnOCCCCCOObaau,_
+$2   _._                    $1__,gnnCCCCCCCCOPF"''
+$2  (N\\$1XCbngg,._____.,gnnndCCCCCCCCCCCCF"___,,,,___
+$2   \N\\$1XCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCOOOOPYvv.
+$2    \N\\$1XCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCPF"''
+$2     \N\\$1XCCCCCCCCCCCCCCCCCCCCCCCCCOF"'
+$2      \N\\$1XCCCCCCCCCCCCCCCCCCCCOF"'
+$2       \N\\$1XCCCCCCCCCCCCCCCPF"'
+$2        \N\\$1\"PCOCCCOCCFP""
+$2         \N\\
+          \N\\
+           \N\\
+            \NN\
+             \NN\
+              \NNA.
+               \NNA,
+                \NNN,
+                 \NNN\
+                  \NNN\
+                   \NNNA

@@ -1,11 +1,20 @@
-$4     [__________________]
-$1     $1|$2@ $2=$3X$2= $2@ |
-$1     $1|  $3@  $2+  $3@   |
-$1     $1|                  |
-$1     $1| $3=$2@   $2@$3=  |
-$1     $1|       $3#        |
-$1     $1|$3+$2X$3+$20$3+$2X|
-$1     $1|$2=$3X$2*$3%$2*$3X|
-$4     [__________________]
-$2           ALPINE      
-$3       | RUSTFETCH |   
+       .hddddddddddddddddddddddh.
+      :dddddddddddddddddddddddddd:
+     /dddddddddddddddddddddddddddd/
+    +dddddddddddddddddddddddddddddd+
+  `sdddddddddddddddddddddddddddddddds`
+ `ydddddddddddd++hdddddddddddddddddddy`
+.hddddddddddd+`  `+ddddh:-sdddddddddddh.
+hdddddddddd+`      `+y:    .sddddddddddh
+ddddddddh+`   `//`   `.`     -sddddddddd
+ddddddh+`   `/hddh/`   `:s-    -sddddddd
+ddddh+`   `/+/dddddh/`   `+s-    -sddddd
+ddd+`   `/o` :dddddddh/`   `oy-    .yddd
+hdddyo+ohddyosdddddddddho+oydddy++ohdddh
+.hddddddddddddddddddddddddddddddddddddh.
+ `yddddddddddddddddddddddddddddddddddy`
+  `sdddddddddddddddddddddddddddddddds`
+    +dddddddddddddddddddddddddddddd+
+     /dddddddddddddddddddddddddddd/
+      :dddddddddddddddddddddddddd:
+       .hddddddddddddddddddddddh.

@@ -1,11 +1,18 @@
-$4     .******************:
-$1     $1:$2=$3X$2+ $2+$3X$2:
-$1     $1:   $3%     $3%    :
-$1     $1:   $3+ $3# $3+    :
-$1     $1: $3=$2#   $2#$3=  :
-$1     $1: $2% $2* $2* $2%  :
-$1     $1:   $3=     $3=    :
-$1     $1:$2@$3=$2*$3*$2*$3=:
-$4     .******************:
-$2         SERPENT OS    
-$3       < RUSTFETCH >   
+            ,dKNWWNKOxo;.
+          ;xKXOdoloOWMWX0d:.
+        .dNNd'     cNMMMMNKOx;.
+       .dWNo       .:oxO000KXKl.
+       .OMNl             .....
+        oNMXd,.
+        .lKWMNKkdollccc:::;;;,'..
+          .;ox0KNWWMMMMMMMMWWWWNK0xl,.
+               ..,;:ccloodxO0KNWMMMMNOc.
+                             .';lxKWMMWk'
+      ..,:ccc:,.                  .oXMMMO
+   .:d0NWWWWWMWXOo,.     .,cc:;,,'..oWMMW
+ .c0WW0xl:;,;cd0NMNO:'..ldl;.    .'.:XMMM
+ xWMKc.        .;OWMWX0xl.         .dWMMK
+ WMWd.           .oKWMMXx,        .dNMMXc
+ NMMK:.      ..:oxo:oOXMMNOdc:;;cxKWMWO;
+ ;kXWN0xooodkOOko;.   .lONMMMMWWMMWKx;.
+   ,okKXXXKOxc'.        .:kKWMMWXOl'

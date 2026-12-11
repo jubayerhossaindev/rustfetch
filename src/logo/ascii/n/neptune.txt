@@ -1,11 +1,17 @@
-$4     /==================\
-$1     $1| $2=$3X   $3X$2=  |
-$1     $1|$30$2+ $2X $2+$30 |
-$1     $1|                  |
-$1     $1| $3=$20   $20$3=  |
-$1     $1| $3=$2%$3%$2%$3=  |
-$1     $1|     $30 $30      |
-$1     $1|$2*$3* $3# $3*$2* |
-$4     /==================\
-$2          NEPTUNE      
-$3       [ RUSTFETCH ]   
+            ./+sydddddddys/-.
+        .+ymNNdyooo/:+oooymNNmy/`
+     `/hNNh/.`             `-+dNNy:`
+    /mMd/.          .++.:oy/   .+mMd-
+  `sMN/             oMMmdy+.     `oNNo
+ `hMd.           `/ymy/.           :NMo
+ oMN-          `/dMd:               /MM-
+`mMy          -dMN+`                 mMs
+.MMo         -NMM/                   yMs
+ dMh         mMMMo:`                `NMo
+ /MM/        /ymMMMm-               sMN.
+  +Mm:         .hMMd`              oMN/
+   +mNs.      `yNd/`             -dMm-
+    .yMNs:    `/.`            `/yNNo`
+      .odNNy+-`           .:ohNNd/.
+         -+ymNNmdyyyyyyydmNNmy+.
+             `-//sssssss//.

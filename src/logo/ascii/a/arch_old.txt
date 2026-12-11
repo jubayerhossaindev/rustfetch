@@ -1,11 +1,16 @@
-$4     [__________________]
-$1     $1|$2+$3X$2#$30$2#$3X|
-$1     $1|$3#$2#$3+ $3+$2#$3|
-$1     $1|    $30   $30     |
-$1     $1|$3@$2*$30$2X$30$2*|
-$1     $1|                  |
-$1     $1| $3@ $3= $3= $3@  |
-$1     $1|  $2%  $3*  $2%   |
-$4     [__________________]
-$2          ARCH OLD     
-$3       | RUSTFETCH |   
+             __
+         _=(SDGJT=_
+       _GTDJHGGFCVS)
+      ,GTDJGGDTDFBGX0
+$1     JDJDIJHRORVFSBSVL$2-=+=,_
+$1    IJFDUFHJNXIXCDXDSV,$2  "DEBL
+$1   [LKDSDJTDU=OUSCSBFLD.$2   '?ZWX,
+$1  ,LMDSDSWH'     `DCBOSI$2     DRDS],
+$1  SDDFDFH'         !YEWD,$2   )HDROD
+$1 !KMDOCG            &GSU|$2\_GFHRGO\'
+$1 HKLSGP'$2           __$1\TKM0$2\GHRBV)'
+$1JSNRVW'$2       __+MNAEC$1\IOI,$2\BN'
+$1HELK['$2    __,=OFFXCBGHC$1\FD)
+$1?KGHE $2\_-#DASDFLSV='$1    'EF
+'EHTI                    !H
+ `0F'                    '!

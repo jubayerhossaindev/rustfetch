@@ -1,11 +1,21 @@
-$4     .******************:
-$1     $1:   $2=     $2=    :
-$1     $1: $3*$20   $20$3*  :
-$1     $1:  $2*  $3X  $2*   :
-$1     $1:   $3X     $3X    :
-$1     $1: $2X $2= $2= $2X  :
-$1     $1: $3% $3@ $3@ $3%  :
-$1     $1: $2+$3#   $3#$2+  :
-$4     .******************:
-$2         OPENMAMBA     
-$3       < RUSTFETCH >   
+                 `````
+           .-/+ooooooooo+/:-`
+        ./ooooooooooooooooooo+:.
+      -+oooooooooooooooooooooooo+-
+    .+ooooooooo+/:---::/+ooooooooo+.
+   :oooooooo/-`          `-/oo$2s´$1oooo.$2s´$1
+  :ooooooo/`                `$2sNds$1ooo$2sNds$1
+ -ooooooo-                   $2:dmy$1ooo$2:dmy$1
+ +oooooo:                      :oooooo-
+.ooooooo                        .://:`
+:oooooo+                        ./+o+:`
+-ooooooo`                      `oooooo+
+`ooooooo:                      /oooooo+
+ -ooooooo:                    :ooooooo.
+  :ooooooo+.                .+ooooooo:
+   :oooooooo+-`          `-+oooooooo:
+    .+ooooooooo+/::::://oooooooooo+.
+      -+oooooooooooooooooooooooo+-
+        .:ooooooooooooooooooo+:.
+           `-:/ooooooooo+/:.`
+                 ``````

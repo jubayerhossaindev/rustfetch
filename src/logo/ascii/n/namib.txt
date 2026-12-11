@@ -1,11 +1,20 @@
-$4     {------------------}
-$1     $1|$2*$3X $3+ $3X$2* |
-$1     $1|$3X$20$3@$2*$3@$20|
-$1     $1| $3*$2@$3X$2@$3*  |
-$1     $1|   $30     $30    |
-$1     $1| $30$2*$30$2*$30  |
-$1     $1|                  |
-$1     $1| $2@ $2* $2* $2@  |
-$4     {------------------}
-$2           NAMIB       
-$3       { RUSTFETCH }   
+          .:+shysyhhhhysyhs+:.
+       -/yyys              syyy/-
+     -shy                      yhs-
+   -yhs                          shy-
+  +hy                              yh+
+ +ds                                sd+
+/ys                  so              sy/
+sh                 smMMNdyo           hs
+yo               ymMMMMNNMMNho        oy
+N             ydMMMNNMMMMMMMMMmy       N
+N         shmMMMMNNMMMMMMMMMMMMMNy     N
+yo  ooshmNMMMNNNNMMMMMMMMMMMMMMMMMms  oy
+sd yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy ds
+/ys                                  sy/
+ +ds                                sd+
+  +hy                              yh+
+   -yhs                          shy-
+     -shy                      yhs-
+       -/yyys              syyy/-
+          .:+shysyhyhhysyhs+:.

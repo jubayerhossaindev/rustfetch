@@ -1,11 +1,18 @@
-$4     /==================\
-$1     $1|$2X $2+$3#$2+ $2X |
-$1     $1| $3# $3# $3# $3#  |
-$1     $1|   $2+     $2+    |
-$1     $1|$3@$2#$3#$2=$3#$2#|
-$1     $1|     $20 $20      |
-$1     $1|   $20 $2X $20    |
-$1     $1| $2+ $2X $2X $2+  |
-$4     /==================\
-$2         EUROLINUX     
-$3       [ RUSTFETCH ]   
+                __
+         -wwwWWWWWWWWWwww-
+        -WWWWWWWWWWWWWWWWWWw-
+          \WWWWWWWWWWWWWWWWWWW-
+  _Ww      `WWWWWWWWWWWWWWWWWWWw
+ -W$2E$1Www                -WWWWWWWWW-
+_WW$2U$1WWWW-                _WWWWWWWW
+_WW$2R$1WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW-
+wWW$2O$1WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+WWW$2L$1WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWw
+WWW$2I$1WWWWWWWWWWWWWWWWWWWWWWWWWWWWww-
+wWW$2N$1WWWWw
+ WW$2U$1WWWWWWw
+ wW$2X$1WWWWWWWWww
+   wWWWWWWWWWWWWWWWw
+    wWWWWWWWWWWWWWWWw
+       WWWWWWWWWWWWWw
+           wWWWWWWWw

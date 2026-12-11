@@ -1,11 +1,17 @@
-$4     #==================#
-$1     $1#$2+$3# $3% $3#$2+ #
-$1     $1#$30$2%$3+$2%$3+$2%#
-$1     $1# $3#$2+$30$2+$3#  #
-$1     $1#$3X$2*$3+ $3+$2*$3#
-$1     $1#$2X$3*$20 $20$3*$2#
-$1     $1#                  #
-$1     $1#   $2=     $2=    #
-$4     #==================#
-$2           ZORIN       
-$3       = RUSTFETCH =   
+        `osssssssssssssssssssso`
+       .osssssssssssssssssssssso.
+      .+oooooooooooooooooooooooo+.
+
+
+  `::::::::::::::::::::::.         .:`
+ `+ssssssssssssssssss+:.`     `.:+ssso`
+.ossssssssssssssso/.       `-+ossssssso.
+ssssssssssssso/-`      `-/osssssssssssss
+.ossssssso/-`      .-/ossssssssssssssso.
+ `+sss+:.      `.:+ssssssssssssssssss+`
+  `:.         .::::::::::::::::::::::`
+
+
+      .+oooooooooooooooooooooooo+.
+       -osssssssssssssssssssssso-
+        `osssssssssssssssssssso`

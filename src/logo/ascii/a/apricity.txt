@@ -1,11 +1,18 @@
-$4     *++++++++++++++++++*
-$1     $1!   $20     $20    !
-$1     $1!$3@$2@ $2# $2@$3@ !
-$1     $1!   $3+ $3* $3+    !
-$1     $1!$3%$2=$3% $3%$2=$3!
-$1     $1!   $2#     $2#    !
-$1     $1!   $3X     $3X    !
-$1     $1!$2+$30$2X $2X$30$2!
-$4     *++++++++++++++++++*
-$2          APRICITY     
-$3       * RUSTFETCH *   
+                                    ./o-
+          ``...``              `:. -/:
+     `-+ymNMMMMMNmho-`      :sdNNm/
+   `+dMMMMMMMMMMMMMMMmo` sh:.:::-
+  /mMMMMMMMMMMMMMMMMMMMm/`sNd/
+ oMMMMMMMMMMMMMMMMMMMMMMMs -`
+:MMMMMMMMMMMMMMMMMMMMMMMMM/
+NMMMMMMMMMMMMMMMMMMMMMMMMMd
+MMMMMMMmdmMMMMMMMMMMMMMMMMd
+MMMMMMy` .mMMMMMMMMMMMmho:`
+MMMMMMNo/sMMMMMMMNdy+-.`-/
+MMMMMMMMMMMMNdy+:.`.:ohmm:
+MMMMMMMmhs+-.`.:+ymNMMMy.
+MMMMMM/`.-/ohmNMMMMMMy-
+MMMMMMNmNNMMMMMMMMmo.
+MMMMMMMMMMMMMMMms:`
+MMMMMMMMMMNds/.
+dhhyys+/-`

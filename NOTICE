@@ -22,7 +22,8 @@ Fastfetch MIT license. The upstream license text is preserved at
 THIRD_PARTY_LICENSES/FASTFETCH-MIT.txt.
 
 Distribution names and logos may be trademarks of their respective owners.
-They are included for identification only.
+They are included for identification only. RustFetch is independent and is
+not endorsed by any represented project.
 
 Dependencies
 ------------

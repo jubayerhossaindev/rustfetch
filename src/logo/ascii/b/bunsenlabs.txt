@@ -1,11 +1,20 @@
-$4     /==================\
-$1     $1|  $2X  $3%  $2X   |
-$1     $1|$30 $3@$2X$3@ $30 |
-$1     $1|  $3%$2@ $2@$3%   |
-$1     $1| $3+ $30 $30 $3+  |
-$1     $1|   $3% $3= $3%    |
-$1     $1|  $3%  $2X  $3%   |
-$1     $1|$2*$3X $30 $3X$2* |
-$4     /==================\
-$2         BUNSENLABS    
-$3       [ RUSTFETCH ]   
+        `++
+      -yMMs
+    `yMMMMN`
+   -NMMMMMMm.
+  :MMMMMMMMMN-
+ .NMMMMMMMMMMM/
+ yMMMMMMMMMMMMM/
+`MMMMMMNMMMMMMMN.
+-MMMMN+ /mMMMMMMy
+-MMMm`   `dMMMMMM
+`MMN.     .NMMMMM.
+ hMy       yMMMMM`
+ -Mo       +MMMMN
+  /o       +MMMMs
+           +MMMN`
+           hMMM:
+          `NMM/
+          +MN:
+          mh.
+         -/

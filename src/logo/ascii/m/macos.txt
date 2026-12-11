@@ -1,11 +1,17 @@
-$4     o~~~~~~~~~~~~~~~~~~o
-$1     $1|   $2@     $2@    |
-$1     $1|$3+$2X$3X $3X$2X$3|
-$1     $1| $3%$2+$3#$2+$3%  |
-$1     $1|$3*$2*$3@$2X$3@$2*|
-$1     $1| $3X$2*$30$2*$3X  |
-$1     $1|    $2%   $2%     |
-$1     $1| $2# $2+ $2+ $2#  |
-$4     o~~~~~~~~~~~~~~~~~~o
-$2           MACOS       
-$3       + RUSTFETCH +   
+                     ..'
+                 ,xNMM.
+               .OMMMMo
+               lMM"
+     .;loddo:.  .olloddol;.
+   cKMMMMMMMMMMNWMMMMMMMMMM0:
+ $2.KMMMMMMMMMMMMMMMMMMMMMMMWd.
+ XMMMMMMMMMMMMMMMMMMMMMMMX.
+$3;MMMMMMMMMMMMMMMMMMMMMMMM:
+:MMMMMMMMMMMMMMMMMMMMMMMM:
+$4.MMMMMMMMMMMMMMMMMMMMMMMMX.
+ kMMMMMMMMMMMMMMMMMMMMMMMMWd.
+ $5'XMMMMMMMMMMMMMMMMMMMMMMMMMMk
+  'XMMMMMMMMMMMMMMMMMMMMMMMMK.
+    $6kMMMMMMMMMMMMMMMMMMMMMMd
+     ;KMMMMMMMWXXWMMMMMMMk.
+       "cooc*"    "*coo'"
