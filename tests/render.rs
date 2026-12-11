@@ -214,8 +214,18 @@ fn builtin_logos_all_load_and_colorize_with_optional_slots() {
         let plain = prepared.colorize(&logo.palette, &[], false);
         let colored = prepared.colorize(&logo.palette, &[], true);
 
-        assert_eq!(plain.len(), prepared.lines.len(), "{} plain line count", logo.name);
-        assert_eq!(colored.len(), prepared.lines.len(), "{} colored line count", logo.name);
+        assert_eq!(
+            plain.len(),
+            prepared.lines.len(),
+            "{} plain line count",
+            logo.name
+        );
+        assert_eq!(
+            colored.len(),
+            prepared.lines.len(),
+            "{} colored line count",
+            logo.name
+        );
         for (source, rendered) in prepared.lines.iter().zip(&plain) {
             assert!(
                 display_width(rendered) <= display_width(source),
