@@ -1,20 +1,25 @@
 # ISSUES.md
 
-| ID | Severity | বিবরণ | Root cause | অবস্থা | প্রমাণ |
+| ID | Severity | Description | Root cause | Status | Evidence / next action |
 | --- | --- | --- | --- | --- | --- |
-| I-01 | Medium | display module এ refresh rate দেয় না (sysfs modes-এ refresh নেই) | DRM ioctl path v1-তে বাদ (DECISIONS.md D-03) | won't-fix (v1) | COMPATIBILITY.md display সারি |
-| I-02 | Low | একাধিক GPU/Disk-এ key সব সময় "GPU"/"Disk (mp)" — upstream index suffix (GPU2) মিল নাও হতে পারে | upstream key rule যাচাই করা হয়নি (এক GPU machine) | open | gpu.rs key_override |
-| I-03 | Low | packages-এ pacman branch suffix `[branch]` দেখায় না | mountinfo-based pacman db path পড়া হয় না v1-এ | open | packages.rs |
-| I-04 | Low | gsettings fallback শুধু GNOME session চিনলে চলে | dconf/gdbus direct call করা হয়নি (subprocess timeout বাঁধাই ভরসা) | open | gtk.rs |
-| I-05 | Low | rustfetch binary-র disk module overlay root-এ `/` দেখায়, upstream-ও দেখায় — তবে volumeType createTime খালি যেতে পারে যদি FS statx btime না দেয় | statx STATX_BTIME support FS-ভেদে ভিন্ন | open | disk.rs createTime |
+| I-01 | Medium | Display module does not report refresh rate | DRM ioctl path is outside v1 | Partial / documented | COMPATIBILITY.md; consider a fixture-testable DRM/sysfs extension |
+| I-02 | Low | GPU/Disk keys may lack upstream index suffixes on multi-device systems | Single-device test environment did not verify multiple-device key formatting | Open | Add multi-GPU and multi-disk fixtures |
+| I-03 | Low | Pacman package output omits branch suffix | Pacman database branch metadata is not read | Open | Add fixture for local pacman database branch |
+| I-04 | Low | GSettings fallback depends on recognized GNOME session | No direct dconf/gdbus fallback implemented | Open | Consider bounded subprocess-based backend |
+| I-05 | Low | Disk createTime/volumeType can be absent on filesystems without statx birth time | Filesystem support for STATX_BTIME varies | Open / expected capability limit | Keep null/unsupported output documented |
+| I-06 | Medium | CLI cannot manually select every one of the 534 vendored Fastfetch logos | builtin resolver currently contains 63 maintained names/aliases | Open | Generate a safe catalogue/alias index or extend lookup without weakening sanitization |
 
-Closed issues (fixed during development):
-- F-01 home path double-prefix (fixtures) — fixed via Context::resolve_home.
-- F-02 /proc/pid/stat comm-with-parens parse — fixed (first '(' to last ')').
-- F-03 logo loader sanitized after $-pass leaving "[31m" text — fixed order.
-- F-04 JSONC duplicate keys kept first value — fixed last-wins.
-- F-05 uptime rounding mismatch (90s) — fixed to upstream nearest-minute rule.
-- F-06 src tarball dropped 8 empty fixture dirs (proc/0, proc/1, proc/self, snap/<app>, pacman/local/<pkg>, flatpak/app/<app>) — extract করে `cargo test` চালালে packages_counts_and_order FAILED; fixed via scripts/package.sh (tar-to-tar copy preserves empty dirs + self-verify diff + --test mode); প্রমাণ: package.sh --test → 109/109 pass.
-- F-07 SHA256SUMS paths repo-root-relative (dist/) এবং src.tar.gz hash manifest-এ অনুপস্থিত — `cd dist && sha256sum -c` ব্যর্থ হতো; fixed file-relative + tarball/deb entries যোগ; প্রমাণ: `sha256sum -c` 6/6 OK.
-- F-08 .deb-তে copyright/changelog.gz/rustfetch.1.gz mode 664 (group-writable) — sandbox umask 002 gzip/heredoc ফাইলে লেগেছিল; deb.sh-এ umask 022 + সমস্ত data file mode normalize (644/755); প্রমাণ: `scripts/deb_test.sh` 35/35 PASS (এতে "all files 0644/0755" check যোগ হয়েছে)।
-- F-09 package.sh self-verify tar+zip একই verify/ dir-এ extract করত → unzip "replace?" prompt session stdin ব্লক করত (non-interactive hang); fixed আলাদা tar//zip dir + `< /dev/null` guard; প্রমাণ: package.sh --test সম্পন্ন → 109/109।
+## Closed issues fixed during this task
+
+- F-06 Source archive omitted empty test fixture directories — CI and archive verification now run `scripts/make_fixtures.sh`; source archive `--test` passes.
+- F-07 Release checksum manifest path and tarball coverage — final package workflow builds and verifies SHA256SUMS.
+- F-08 Debian package file permissions — `deb_test.sh` confirms files 0644/0755 and directories 0755.
+- F-09 Source archive self-verification could prompt during ZIP extraction — tar and ZIP extraction use isolated verification folders and archive self-test passes.
+- F-10 CI test jobs did not recreate empty test fixture directories — fixed by explicit fixture generation in Quality and MSRV jobs.
+- F-11 Builtin logo render test required every logo to have dollar color slots — corrected to test both optional-slot and no-slot artwork; full suite passes.
+- F-12 Dynamic logo loader only searched flat paths and did not reuse bounded user-logo sanitization — now supports letter subdirectories, legacy flat paths, installation-prefix paths, and bounded sanitized file loading.
+- F-13 Package scripts used flat `src/logo/ascii/*.txt` glob and omitted nested Fastfetch art — unified recursive installation helper preserves 534 files byte-for-byte in tarball, DEB, RPM, and AppImage/macOS staging.
+- F-14 AArch64 cross-link lacked C runtime startup files — added `libc6-dev-arm64-cross`; AArch64 GNU build and architecture check now pass.
+- F-15 x86_64 musl link configuration was implicit — workflow now uses `musl-gcc` explicitly; static musl build and runtime smoke pass.
+- F-16 RPM package script had malformed shell syntax and weak manifest handling — rewritten; `bash -n`, RPM build, architecture check and 534-logo/license manifest verification pass.
+- F-17 Debian archive lacked explicit RustFetch LICENSE staging — now ships RustFetch LICENSE, NOTICE and Fastfetch MIT license; 40/40 Debian package checks pass.
