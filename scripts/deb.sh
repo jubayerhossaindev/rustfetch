@@ -49,6 +49,7 @@ install -m 0644 completions/rustfetch.bash "$P/usr/share/bash-completion/complet
 install -m 0644 completions/_rustfetch "$P/usr/share/zsh/vendor-completions/_rustfetch"
 install -m 0644 completions/rustfetch.fish "$P/usr/share/fish/vendor_completions.d/rustfetch.fish"
 install -m 0644 README.md "$P/usr/share/doc/rustfetch/README"
+install -m 0644 LICENSE "$P/usr/share/doc/rustfetch/LICENSE"
 install -m 0644 NOTICE "$P/usr/share/doc/rustfetch/NOTICE"
 install -m 0644 THIRD_PARTY_LICENSES/FASTFETCH-MIT.txt "$P/usr/share/doc/rustfetch/third-party-licenses/FASTFETCH-MIT.txt"
 gzip -9n -c CHANGELOG.md > "$P/usr/share/doc/rustfetch/changelog.gz"
