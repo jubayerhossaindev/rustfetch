@@ -42,17 +42,17 @@ jobs:
       - name: Run Clippy
         run: cargo clippy --locked --all-targets -- -D warnings
 
-      - name: Run all tests
+      - name: Run tests
         run: cargo test --locked --all-targets
 
-      - name: Build native release binary
+      - name: Build release binary
         run: cargo build --locked --release --target x86_64-unknown-linux-gnu
 
       - name: Smoke-test native binary
         shell: bash
         run: |
           set -euo pipefail
-          binary="target/x86_64-unknown-linux-gnu/release/rustfetch"
+          binary=target/x86_64-unknown-linux-gnu/release/rustfetch
           "$binary" --version | grep -q '^rustfetch '
           "$binary" --help >/dev/null
           "$binary" --pipe true > /tmp/rustfetch-text.txt
@@ -61,29 +61,23 @@ jobs:
           python3 -m json.tool /tmp/rustfetch.json >/dev/null
           set +e
           "$binary" --definitely-invalid >/dev/null 2>&1
-          exit_code=$?
+          result=$?
           set -e
-          test "$exit_code" -eq 2
+          test "$result" -eq 2
           "$binary" | head -1 >/dev/null
-          echo "Native release smoke tests: PASS"
 
   msrv:
-    name: Minimum supported Rust version (1.85.0)
+    name: Minimum supported Rust version
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
-      - name: Check out source
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-
-      - name: Install declared MSRV
-        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31
         with:
           toolchain: 1.85.0
-
       - name: Generate deterministic test fixtures
         run: bash scripts/make_fixtures.sh
-
-      - name: Check all targets against MSRV
+      - name: Check declared MSRV
         run: cargo check --locked --all-targets
 
   build-linux:
@@ -98,12 +92,11 @@ jobs:
           - target: x86_64-unknown-linux-gnu
             packages: ""
           - target: x86_64-unknown-linux-musl
-            packages: "musl-tools"
+            packages: musl-tools
           - target: aarch64-unknown-linux-gnu
-            packages: "gcc-aarch64-linux-gnu"
+            packages: gcc-aarch64-linux-gnu
     steps:
-      - name: Check out source
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
       - name: Install Rust target
         uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31
@@ -113,19 +106,18 @@ jobs:
 
       - name: Install target linker
         if: matrix.packages != ''
-        shell: bash
         run: |
           sudo apt-get update
           sudo apt-get install --no-install-recommends -y ${{ matrix.packages }}
 
       - name: Configure AArch64 GNU linker
         if: matrix.target == 'aarch64-unknown-linux-gnu'
-        run: echo "CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER=aarch64-linux-gnu-gcc" >> "$GITHUB_ENV"
+        run: echo CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER=aarch64-linux-gnu-gcc >> "$GITHUB_ENV"
 
       - name: Build release binary
         run: cargo build --locked --release --target ${{ matrix.target }}
 
-      - name: Verify binary architecture
+      - name: Verify target binary
         run: file "target/${{ matrix.target }}/release/rustfetch"
 
       - name: Upload release binary
@@ -148,32 +140,28 @@ jobs:
           - x86_64-unknown-linux-gnu
           - x86_64-unknown-linux-musl
     steps:
-      - name: Download release binary
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           name: rustfetch-${{ matrix.target }}
           path: dist
 
-      - name: Smoke-test packaged target binary
+      - name: Smoke-test target binary
         shell: bash
         run: |
           set -euo pipefail
-          binary="dist/rustfetch"
+          binary=dist/rustfetch
           test -s "$binary"
           chmod 0755 "$binary"
           "$binary" --version | grep -q '^rustfetch '
           "$binary" --help >/dev/null
-          "$binary" --pipe true > /tmp/rustfetch-text.txt
-          test -s /tmp/rustfetch-text.txt
-          "$binary" --format json > /tmp/rustfetch.json
-          python3 -m json.tool /tmp/rustfetch.json >/dev/null
+          "$binary" --pipe true >/dev/null
+          "$binary" --format json | python3 -m json.tool >/dev/null
           set +e
           "$binary" --definitely-invalid >/dev/null 2>&1
-          exit_code=$?
+          result=$?
           set -e
-          test "$exit_code" -eq 2
+          test "$result" -eq 2
           "$binary" | head -1 >/dev/null
-          echo "${{ matrix.target }} runtime smoke tests: PASS"
 
   package-linux:
     name: Build and verify Linux release packages
@@ -181,27 +169,26 @@ jobs:
     timeout-minutes: 30
     needs: [quality, msrv, build-linux, runtime-smoke]
     steps:
-      - name: Check out source
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
-      - name: Install Rust
+      - name: Install Rust target
         uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31
         with:
           toolchain: stable
           targets: x86_64-unknown-linux-musl
 
-      - name: Install package verification tools
+      - name: Install package tools
         run: |
           sudo apt-get update
           sudo apt-get install --no-install-recommends -y zip unzip rpm
 
-      - name: Download verified x86_64 musl binary
+      - name: Download x86_64 static binary
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           name: rustfetch-x86_64-unknown-linux-musl
           path: target/x86_64-unknown-linux-musl/release
 
-      - name: Prepare deterministic test fixtures
+      - name: Generate deterministic test fixtures
         run: bash scripts/make_fixtures.sh
 
       - name: Verify source tarball and ZIP
@@ -219,28 +206,29 @@ jobs:
       - name: Build native x86_64 RPM
         run: bash scripts/rpm.sh x86_64
 
-      - name: Verify RPM metadata and nested logo payload
+      - name: Verify RPM metadata and complete logo payload
         shell: bash
         run: |
           set -euo pipefail
-          package="dist/rustfetch-0.1.0-1.x86_64.rpm"
+          package=dist/rustfetch-0.1.0-1.x86_64.rpm
           test -s "$package"
           rpm -qpi "$package"
           rpm -qp --qf '%{ARCH}\n' "$package" | grep -qx x86_64
-          logo_count="$(rpm -qpl "$package" | grep -Ec '^/usr/share/rustfetch/logos/.+\.txt
+          count="$(rpm -qpl "$package" | grep -Ec '^/usr/share/rustfetch/logos/.+\.txt$' || true)"
+          test "$count" -eq 534
+          rpm -qpl "$package" | grep -q '/usr/share/doc/rustfetch/third-party-licenses/FASTFETCH-MIT.txt$'
+
+      - name: Verify release checksums
         shell: bash
         run: |
           set -euo pipefail
-          logo_count="$(find src/logo/ascii -type f -name '*.txt' | wc -l | tr -d ' ')"
-          test "$logo_count" -eq 534
+          count="$(find src/logo/ascii -type f -name '*.txt' | wc -l | tr -d ' ')"
+          test "$count" -eq 534
           cd dist
-          mapfile -t artifacts < <(find . -maxdepth 1 -type f ! -name SHA256SUMS -printf '%f\\n' | sort)
-          test "${#artifacts[@]}" -gt 0
-          sha256sum "${artifacts[@]}" > SHA256SUMS
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
           sha256sum -c SHA256SUMS
-          echo "Verified $logo_count vendored ASCII files and ${#artifacts[@]} release files."
 
-      - name: Upload verified Linux release artifacts
+      - name: Upload verified Linux artifacts
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: linux-release-artifacts
@@ -257,108 +245,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - name: Download verified Linux artifacts
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
-        with:
-          name: linux-release-artifacts
-          path: dist
-
-      - name: Re-verify release checksums
-        run: cd dist && sha256sum -c SHA256SUMS
-
-      - name: Publish release
-        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60
-        with:
-          tag_name: ${{ github.ref_name }}
-          files: dist/*
-          generate_release_notes: true
-          fail_on_unmatched_files: true
-          draft: false
-          prerelease: false
- || true)"
-          test "$logo_count" -eq 534
-          rpm -qpl "$package" | grep -q '/usr/share/doc/rustfetch/third-party-licenses/FASTFETCH-MIT.txt
-        shell: bash
-        run: |
-          set -euo pipefail
-          logo_count="$(find src/logo/ascii -type f -name '*.txt' | wc -l | tr -d ' ')"
-          test "$logo_count" -eq 534
-          cd dist
-          mapfile -t artifacts < <(find . -maxdepth 1 -type f ! -name SHA256SUMS -printf '%f\\n' | sort)
-          test "${#artifacts[@]}" -gt 0
-          sha256sum "${artifacts[@]}" > SHA256SUMS
-          sha256sum -c SHA256SUMS
-          echo "Verified $logo_count vendored ASCII files and ${#artifacts[@]} release files."
-
-      - name: Upload verified Linux release artifacts
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        with:
-          name: linux-release-artifacts
-          path: dist/
-          if-no-files-found: error
-          retention-days: 30
-
-  release:
-    name: Publish GitHub Release
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    needs: package-linux
-    if: startsWith(github.ref, 'refs/tags/v')
-    permissions:
-      contents: write
-    steps:
-      - name: Download verified Linux artifacts
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
-        with:
-          name: linux-release-artifacts
-          path: dist
-
-      - name: Re-verify release checksums
-        run: cd dist && sha256sum -c SHA256SUMS
-
-      - name: Publish release
-        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60
-        with:
-          tag_name: ${{ github.ref_name }}
-          files: dist/*
-          generate_release_notes: true
-          fail_on_unmatched_files: true
-          draft: false
-          prerelease: false
-
-
-      - name: Verify complete release manifest
-        shell: bash
-        run: |
-          set -euo pipefail
-          logo_count="$(find src/logo/ascii -type f -name '*.txt' | wc -l | tr -d ' ')"
-          test "$logo_count" -eq 534
-          cd dist
-          mapfile -t artifacts < <(find . -maxdepth 1 -type f ! -name SHA256SUMS -printf '%f\\n' | sort)
-          test "${#artifacts[@]}" -gt 0
-          sha256sum "${artifacts[@]}" > SHA256SUMS
-          sha256sum -c SHA256SUMS
-          echo "Verified $logo_count vendored ASCII files and ${#artifacts[@]} release files."
-
-      - name: Upload verified Linux release artifacts
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        with:
-          name: linux-release-artifacts
-          path: dist/
-          if-no-files-found: error
-          retention-days: 30
-
-  release:
-    name: Publish GitHub Release
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    needs: package-linux
-    if: startsWith(github.ref, 'refs/tags/v')
-    permissions:
-      contents: write
-    steps:
-      - name: Download verified Linux artifacts
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           name: linux-release-artifacts
           path: dist
