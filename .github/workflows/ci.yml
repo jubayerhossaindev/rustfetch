@@ -196,6 +196,9 @@ jobs:
           name: rustfetch-x86_64-unknown-linux-musl
           path: target/x86_64-unknown-linux-musl/release
 
+      - name: Restore downloaded executable permissions
+        run: chmod 0755 target/x86_64-unknown-linux-musl/release/rustfetch
+
       - name: Generate deterministic test fixtures
         run: bash scripts/make_fixtures.sh
 
