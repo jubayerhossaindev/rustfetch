@@ -18,6 +18,7 @@ cd "$(dirname "$0")/.."
 
 VERSION="$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)"
 STAGE="$(mktemp -d "${TMPDIR:-/tmp}/rustfetch-deb.XXXXXX")"
+mkdir -p dist
 OUT="dist/rustfetch_${VERSION}_amd64.deb"
 trap 'rm -rf "$STAGE"' EXIT
 
@@ -39,7 +40,7 @@ mkdir -p "$P/DEBIAN" \
     "$P/usr/share/bash-completion/completions" \
     "$P/usr/share/zsh/vendor-completions" \
     "$P/usr/share/fish/vendor_completions.d" \
-    "$P/usr/share/doc/rustfetch" \
+    "$P/usr/share/doc/rustfetch/third-party-licenses" \
     "$P/usr/share/rustfetch/logos"
 
 install -m 0755 "$BIN" "$P/usr/bin/rustfetch"
@@ -48,12 +49,13 @@ install -m 0644 completions/rustfetch.bash "$P/usr/share/bash-completion/complet
 install -m 0644 completions/_rustfetch "$P/usr/share/zsh/vendor-completions/_rustfetch"
 install -m 0644 completions/rustfetch.fish "$P/usr/share/fish/vendor_completions.d/rustfetch.fish"
 install -m 0644 README.md "$P/usr/share/doc/rustfetch/README"
+install -m 0644 LICENSE "$P/usr/share/doc/rustfetch/LICENSE"
+install -m 0644 NOTICE "$P/usr/share/doc/rustfetch/NOTICE"
+install -m 0644 THIRD_PARTY_LICENSES/FASTFETCH-MIT.txt "$P/usr/share/doc/rustfetch/third-party-licenses/FASTFETCH-MIT.txt"
 gzip -9n -c CHANGELOG.md > "$P/usr/share/doc/rustfetch/changelog.gz"
 
-# Install logo ascii files
-for f in src/logo/ascii/*.txt; do
-    install -m 0644 "$f" "$P/usr/share/rustfetch/logos/"
-done
+# Install and byte-verify all 534 nested upstream logo assets.
+bash scripts/install-logos.sh "$P/usr/share/rustfetch/logos"
 
 cat > "$P/usr/share/doc/rustfetch/copyright" <<'EOF'
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
@@ -80,6 +82,12 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
+
+Files: usr/share/rustfetch/logos/*
+Copyright: Fastfetch contributors
+License: MIT
+ The ASCII logo files are copied byte-for-byte from Fastfetch.
+ See usr/share/doc/rustfetch/third-party-licenses/FASTFETCH-MIT.txt.
 EOF
 
 cat > "$P/DEBIAN/control" <<EOF
@@ -113,4 +121,5 @@ echo "=== dpkg-deb --info ==="
 dpkg-deb --info "$OUT"
 echo "=== dpkg-deb --contents ==="
 dpkg-deb --contents "$OUT"
+install -m 0755 "$BIN" "dist/rustfetch-${VERSION}-x86_64-linux-musl"
 echo "deb.sh: OK ($OUT)"

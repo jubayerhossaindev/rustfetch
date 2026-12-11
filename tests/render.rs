@@ -205,11 +205,41 @@ fn json_quirks_match_upstream() {
 }
 
 #[test]
-fn builtin_logos_all_load() {
+fn builtin_logos_all_load_and_colorize_with_optional_slots() {
     assert_eq!(builtin::LOGOS.len(), 63);
     for logo in builtin::LOGOS {
-        assert!(!logo.art.is_empty());
-        assert!(logo.art.contains('$'), "{} has no colour slots", logo.name);
+        assert!(!logo.art.is_empty(), "{} art is empty", logo.name);
+
+        let prepared = PreparedLogo::from_lines(logo.art.lines().map(String::from).collect());
+        let plain = prepared.colorize(&logo.palette, &[], false);
+        let colored = prepared.colorize(&logo.palette, &[], true);
+
+        assert_eq!(
+            plain.len(),
+            prepared.lines.len(),
+            "{} plain line count",
+            logo.name
+        );
+        assert_eq!(
+            colored.len(),
+            prepared.lines.len(),
+            "{} colored line count",
+            logo.name
+        );
+        for (source, rendered) in prepared.lines.iter().zip(&plain) {
+            assert!(
+                display_width(rendered) <= display_width(source),
+                "{} plain rendering increased visible width",
+                logo.name
+            );
+        }
+        for (source, rendered) in prepared.lines.iter().zip(&colored) {
+            assert!(
+                display_width(rendered) <= display_width(source),
+                "{} colored rendering increased visible width",
+                logo.name
+            );
+        }
     }
 }
 

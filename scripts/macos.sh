@@ -52,6 +52,7 @@ for target in "${TARGETS[@]}"; do
 
     mkdir -p "$PKGROOT/usr/local/bin" \
         "$PKGROOT/usr/local/share/man/man1" \
+        "$PKGROOT/usr/local/share/doc/rustfetch/third-party-licenses" \
         "$PKGROOT/usr/local/share/doc/rustfetch" \
         "$PKGROOT/usr/local/share/rustfetch/logos"
 
@@ -59,12 +60,10 @@ for target in "${TARGETS[@]}"; do
     gzip -9n -c man/rustfetch.1 > "$PKGROOT/usr/local/share/man/man1/rustfetch.1.gz"
     install -m 0644 README.md "$PKGROOT/usr/local/share/doc/rustfetch/README"
     install -m 0644 LICENSE "$PKGROOT/usr/local/share/doc/rustfetch/LICENSE"
+    install -m 0644 NOTICE "$PKGROOT/usr/local/share/doc/rustfetch/NOTICE"
+    install -m 0644 THIRD_PARTY_LICENSES/FASTFETCH-MIT.txt "$PKGROOT/usr/local/share/doc/rustfetch/third-party-licenses/FASTFETCH-MIT.txt"
+    bash scripts/install-logos.sh "$PKGROOT/usr/local/share/rustfetch/logos"
     gzip -9n -c CHANGELOG.md > "$PKGROOT/usr/local/share/doc/rustfetch/CHANGELOG.gz"
-
-    # Install logo ascii files
-    for f in src/logo/ascii/*.txt; do
-        install -m 0644 "$f" "$PKGROOT/usr/local/share/rustfetch/logos/"
-    done
 
     # --- .tar.gz ---
     TAR_STAGE="$(mktemp -d "${TMPDIR:-/tmp}/rustfetch-macostar.XXXXXX")"

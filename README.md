@@ -8,13 +8,13 @@ your shell prompt. One static binary, zero runtime dependencies besides libc,
 no network access, and JSON output for scripts.
 
 ```
-       /\        z@c-6b1a75fc
-      /  \       --------------
-     /    \      OS: Debian GNU/Linux 13.4 (trixie) x86_64
-    /  __  \     Kernel: Linux 5.10.134
-   /  |  |  \    Uptime: 1 hour, 11 mins
-  / __|  |__ \   Packages: 932 (dpkg)
- /_|      |__\   CPU: Intel(R) Xeon(R) (2) @ 3.20 GHz
+       /\\        z@c-6b1a75fc
+      /  \\       --------------
+     /    \\      OS: Debian GNU/Linux 13.4 (trixie) x86_64
+    /  __  \\     Kernel: Linux 5.10.134
+   /  |  |  \\    Uptime: 1 hour, 11 mins
+  / __|  |__ \\   Packages: 932 (dpkg)
+ /_|      |__\\   CPU: Intel(R) Xeon(R) (2) @ 3.20 GHz
                  Memory: 524.51 MiB / 4.06 GiB (13%)
 ```
 
@@ -28,19 +28,19 @@ per-module panic guards, and timeouts around every potentially blocking probe.
 
 ## Install
 
-No packaged release yet. Build from source:
+Build from source:
 
 ```sh
-cargo build --release
+cargo build --locked --release
 ./target/release/rustfetch
 ```
 
-Requirements: Linux, Rust stable (edition 2024). glibc and musl both work.
+Requirements: Linux, Rust stable (edition 2024). glibc and musl are supported.
 
 ## Usage
 
 ```sh
-rustfetch                              # default modules + distro logo
+rustfetch                              # default modules + detected distro logo
 rustfetch --format json                # machine-readable output
 rustfetch -s "os:kernel:cpu:memory"    # choose and order modules
 rustfetch -l arch                      # force a builtin logo
@@ -72,23 +72,33 @@ allowed, unknown keys rejected with line/column. See `docs/configuration.md`.
 See [COMPATIBILITY.md](COMPATIBILITY.md) for the per-module matrix
 (supported / partial / missing) and every documented difference from
 upstream. See [ROADMAP.md](ROADMAP.md) for features not included in version 1.
-Windows, macOS, BSD, and Android have built-in logo artwork, but system
-detection and information modules remain Linux-only.
+The information-detection runtime is Linux-only; some other OS families have
+logo artwork for manual selection, but this does not add non-Linux detection.
+
+## ASCII logo collection
+
+The repository vendors the 534 `.txt` ASCII logo assets from the Fastfetch
+`src/logo/ascii/` tree at the exact upstream revision recorded in [NOTICE](NOTICE).
+The original directory hierarchy and artwork contents are preserved. Fastfetch's
+MIT license is included at
+[`THIRD_PARTY_LICENSES/FASTFETCH-MIT.txt`](THIRD_PARTY_LICENSES/FASTFETCH-MIT.txt).
+The current automatic and `-l` built-in selection catalogue is a smaller,
+explicitly maintained subset; the full vendored collection is shipped as data.
 
 ## Benchmarks
 
-Run `scripts/bench.sh`. On the reference container (2 vCPU, Debian 13):
-rustfetch release binary ≈ 1.9 ms median wall time for the default structure,
-stripped binary ≈ 1 MB, against the upstream C oracle on the same machine.
-Numbers are machine-specific; measure before you trust them.
+Run `scripts/bench.sh`. Performance figures are machine-specific; measure
+before relying on them.
 
 ## Credits
 
-- [fastfetch](https://github.com/fastfetch-cli/fastfetch) (MIT) — the
-  behaviour reference; rustfetch is not affiliated with it.
-- The Rust standard library and libc crate are the only dependencies.
+- [Fastfetch](https://github.com/fastfetch-cli/fastfetch) (MIT) — behaviour
+  reference and source of the vendored ASCII logo collection. rustfetch is
+  independent and is not affiliated with or endorsed by Fastfetch.
+- The Rust standard library and libc crate are the only runtime dependencies.
 
 ## License
 
-MIT — see [LICENSE](LICENSE). All ASCII logos in this repository are
-original simplified artwork created for rustfetch (see [NOTICE](NOTICE)).
+RustFetch source code: MIT — see [LICENSE](LICENSE).
+Third-party logo artwork: MIT — see [NOTICE](NOTICE) and
+[THIRD_PARTY_LICENSES/FASTFETCH-MIT.txt](THIRD_PARTY_LICENSES/FASTFETCH-MIT.txt).

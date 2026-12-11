@@ -6,7 +6,7 @@ rust-version = "1.85"
 description = "A fast, small and safe Linux system information tool in the spirit of fastfetch"
 license = "MIT"
 authors = ["Jubayer Hossain"]
-repository = "https://github.com/jubayerhossain/rustfetch"
+repository = "https://github.com/jubayerhossaindev/rustfetch"
 
 [dependencies]
 libc = "0.2"

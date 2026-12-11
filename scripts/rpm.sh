@@ -1,74 +1,74 @@
 #!/usr/bin/env bash
-# Build Fedora/RHEL .rpm packages for rustfetch.
-#
-# Output:
-#   dist/rustfetch-<version>-1.<arch>.rpm
-#
-# Prerequisites: rpmbuild (rpm-build package)
-#
-# Usage: scripts/rpm.sh [arch...]
-#   No args: build x86_64 and aarch64.
+# Build architecture-native Fedora/RHEL RPM packages for rustfetch.
+# Usage: scripts/rpm.sh [x86_64|aarch64 ...]
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
 VERSION="$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)"
 export PATH="$HOME/.cargo/bin:$PATH"
 
-ARCHES=("${@:-x86_64 aarch64}")
+if (( $# == 0 )); then
+    set -- x86_64
+fi
 
-if ! command -v rpmbuild >/dev/null 2>&1; then
-    echo "rpm.sh: rpmbuild not found. Install rpm-build and re-run." >&2
-    echo "  The spec file is at packaging/rustfetch.spec" >&2
-    echo "  Build manually with: rpmbuild -ba packaging/rustfetch.spec" >&2
+if ! command -v rpmbuild >/dev/null 2>&1 || ! command -v rpm >/dev/null 2>&1; then
+    echo "rpm.sh: rpm and rpmbuild are required (install the rpm package)." >&2
     exit 1
 fi
 
 mkdir -p dist
+TOPDIR="$HOME/rpmbuild"
+mkdir -p "$TOPDIR/SOURCES" "$TOPDIR/SPECS" "$TOPDIR/BUILD" "$TOPDIR/RPMS" "$TOPDIR/SRPMS"
 
-# Prepare source tarball (rpmbuild needs Source0)
-tarball_out="dist/rustfetch-${VERSION}-src.tar.gz"
-if [ ! -f "$tarball_out" ]; then
-    echo "rpm.sh: source tarball not found at $tarball_out"
-    echo "  Run scripts/package.sh first to generate it."
+SOURCE_TARBALL="dist/rustfetch-$VERSION-src.tar.gz"
+if [[ ! -f "$SOURCE_TARBALL" ]]; then
+    echo "rpm.sh: source tarball missing; run scripts/package.sh first." >&2
     exit 1
 fi
 
-# rpmbuild needs the tarball in ~/rpmbuild/SOURCES
-mkdir -p "$HOME/rpmbuild/{SOURCES,SPECS,BUILD,RPMS,SRPMS}"
-cp "$tarball_out" "$HOME/rpmbuild/SOURCES/"
-cp packaging/rustfetch.spec "$HOME/rpmbuild/SPECS/"
+cp "$SOURCE_TARBALL" "$TOPDIR/SOURCES/"
+sed "s/^Version: .*/Version: $VERSION/" packaging/rustfetch.spec > "$TOPDIR/SPECS/rustfetch.spec"
 
-for arch in "${ARCHES[@]}"; do
-    echo "== rpm: $arch =="
-
-    # Determine the Rust target for this architecture
+host_arch="$(rpm --eval '%{_target_cpu}')"
+for arch in "$@"; do
     case "$arch" in
         x86_64) target="x86_64-unknown-linux-musl" ;;
         aarch64) target="aarch64-unknown-linux-musl" ;;
-        *) echo "  skipping unsupported arch: $arch"; continue ;;
+        *) echo "rpm.sh: unsupported architecture '$arch'" >&2; exit 2 ;;
     esac
 
-    BIN="target/${target}/release/rustfetch"
-    if [ ! -x "$BIN" ]; then
-        echo "  building release binary for $target..."
-        cargo build --release --target "$target" 2>&1 | tail -2
+    if [[ "$arch" != "$host_arch" ]]; then
+        echo "rpm.sh: RPM packaging is native-only (host=$host_arch, requested=$arch)." >&2
+        echo "Run this script on a native $arch runner." >&2
+        exit 2
     fi
 
-    # Copy binary into the spec's expected location (rpmbuild _topdir build)
-    mkdir -p "$HOME/rpmbuild/BUILD/rustfetch-${VERSION}"
-    cp "$BIN" "$HOME/rpmbuild/BUILD/rustfetch-${VERSION}/rustfetch"
+    binary="target/$target/release/rustfetch"
+    if [[ ! -x "$binary" ]]; then
+        cargo build --locked --release --target "$target"
+    fi
+    test -x "$binary"
+    install -m 0644 "$binary" "$TOPDIR/SOURCES/rustfetch"
 
-    echo "  running rpmbuild for $arch..."
-    rpmbuild -ba --target "$arch" "$HOME/rpmbuild/SPECS/rustfetch.spec" 2>&1 | tail -5
+    rpmbuild -bb --define "_topdir $TOPDIR" "$TOPDIR/SPECS/rustfetch.spec"
 
-    RPM_OUT="$HOME/rpmbuild/RPMS/${arch}/rustfetch-${VERSION}-1.${arch}.rpm"
-    if [ -f "$RPM_OUT" ]; then
-        cp "$RPM_OUT" "dist/rustfetch-${VERSION}-1.${arch}.rpm"
-        echo "  OK: dist/rustfetch-${VERSION}-1.${arch}.rpm"
-    else
-        echo "  ERROR: RPM not produced at $RPM_OUT" >&2
+    rpm_path="$TOPDIR/RPMS/$arch/rustfetch-$VERSION-1.$arch.rpm"
+    if [[ ! -f "$rpm_path" ]]; then
+        echo "rpm.sh: expected RPM not produced: $rpm_path" >&2
         exit 1
     fi
+
+    package="dist/rustfetch-$VERSION-1.$arch.rpm"
+    install -m 0644 "$rpm_path" "$package"
+
+    packaged_logo_count="$(rpm -qpl "$package" | grep -Ec '^/usr/share/rustfetch/logos/.+\.txt$' || true)"
+    if [[ "$packaged_logo_count" -ne 534 ]]; then
+        echo "rpm.sh: expected 534 bundled logos, found $packaged_logo_count." >&2
+        exit 1
+    fi
+
+    rpm -qpl "$package"
+    test "$(rpm -qp --qf '%{ARCH}' "$package")" = "$arch"
 done
 
-echo "rpm.sh: all RPMs built in dist/"
+echo "rpm.sh: all requested RPMs built and inspected."

@@ -70,12 +70,13 @@ for target in "${TARGETS[@]}"; do
     install -m 0644 completions/rustfetch.fish "$PKG/usr/share/fish/vendor_completions.d/rustfetch.fish"
     install -m 0644 README.md "$PKG/usr/share/doc/rustfetch/README"
     install -m 0644 LICENSE "$PKG/usr/share/doc/rustfetch/LICENSE"
+    install -m 0644 NOTICE "$PKG/usr/share/doc/rustfetch/NOTICE"
     gzip -9n -c CHANGELOG.md > "$PKG/usr/share/doc/rustfetch/CHANGELOG.gz"
+    mkdir -p "$PKG/usr/share/doc/rustfetch/third-party-licenses"
+    install -m 0644 THIRD_PARTY_LICENSES/FASTFETCH-MIT.txt "$PKG/usr/share/doc/rustfetch/third-party-licenses/FASTFETCH-MIT.txt"
 
-    # Install logo ascii files
-    for f in src/logo/ascii/*.txt; do
-        install -m 0644 "$f" "$PKG/usr/share/rustfetch/logos/"
-    done
+    # Preserve the complete upstream letter-directory hierarchy.
+    bash scripts/install-logos.sh "$PKG/usr/share/rustfetch/logos"
 
     # Installer script
     cat > "$PKG/install.sh" <<INSTALL_EOF
@@ -89,15 +90,20 @@ PREFIX="\${PREFIX:-/usr/local}"
 BIN_DIR="\$PREFIX/bin"
 MAN_DIR="\$PREFIX/share/man/man1"
 LOGO_DIR="\$PREFIX/share/rustfetch/logos"
+DOC_DIR="\$PREFIX/share/doc/rustfetch"
+THIRD_PARTY_LICENSE_DIR="\$DOC_DIR/third-party-licenses"
 
 echo "Installing rustfetch \$VERSION (\$TARGET) to \$PREFIX"
 
-mkdir -p "\$BIN_DIR" "\$MAN_DIR" "\$LOGO_DIR"
+mkdir -p "\$BIN_DIR" "\$MAN_DIR" "\$LOGO_DIR" "\$THIRD_PARTY_LICENSE_DIR"
 
 install -m 0755 bin/rustfetch "\$BIN_DIR/rustfetch"
-gzip -9n -c usr/share/man/man1/rustfetch.1.gz | gunzip -c > "\$MAN_DIR/rustfetch.1" 2>/dev/null || true
-install -m 0644 usr/share/man/man1/rustfetch.1.gz "\$MAN_DIR/rustfetch.1.gz" 2>/dev/null || true
-install -m 0644 usr/share/rustfetch/logos/*.txt "\$LOGO_DIR/"
+install -m 0644 usr/share/man/man1/rustfetch.1.gz "\$MAN_DIR/rustfetch.1.gz"
+install -m 0644 usr/share/doc/rustfetch/README "\$DOC_DIR/README"
+install -m 0644 usr/share/doc/rustfetch/LICENSE "\$DOC_DIR/LICENSE"
+install -m 0644 usr/share/doc/rustfetch/NOTICE "\$DOC_DIR/NOTICE"
+install -m 0644 usr/share/doc/rustfetch/third-party-licenses/FASTFETCH-MIT.txt "\$THIRD_PARTY_LICENSE_DIR/FASTFETCH-MIT.txt"
+cp -a usr/share/rustfetch/logos/. "\$LOGO_DIR/"
 
 echo "rustfetch installed to \$BIN_DIR/rustfetch"
 echo "Logo files installed to \$LOGO_DIR"
@@ -114,11 +120,14 @@ set -euo pipefail
 PREFIX="\${PREFIX:-/usr/local}"
 BIN_DIR="\$PREFIX/bin"
 MAN_DIR="\$PREFIX/share/man/man1"
+LOGO_DIR="\$PREFIX/share/rustfetch/logos"
+DOC_DIR="\$PREFIX/share/doc/rustfetch"
 
 echo "Uninstalling rustfetch from \$PREFIX"
 
 rm -f "\$BIN_DIR/rustfetch"
 rm -f "\$MAN_DIR/rustfetch" "\$MAN_DIR/rustfetch.1.gz"
+rm -rf "\$LOGO_DIR" "\$DOC_DIR"
 
 echo "rustfetch uninstalled"
 UNINSTALL_EOF
