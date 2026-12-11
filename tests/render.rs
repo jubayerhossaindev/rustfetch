@@ -216,16 +216,20 @@ fn builtin_logos_all_load_and_colorize_with_optional_slots() {
 
         assert_eq!(plain.len(), prepared.lines.len(), "{} plain line count", logo.name);
         assert_eq!(colored.len(), prepared.lines.len(), "{} colored line count", logo.name);
-        assert!(
-            plain.iter().all(|line| !line.is_empty()),
-            "{} contains an empty rendered line",
-            logo.name
-        );
-        assert!(
-            colored.iter().all(|line| !line.is_empty()),
-            "{} contains an empty colored line",
-            logo.name
-        );
+        for (source, rendered) in prepared.lines.iter().zip(&plain) {
+            assert!(
+                display_width(rendered) <= display_width(source),
+                "{} plain rendering increased visible width",
+                logo.name
+            );
+        }
+        for (source, rendered) in prepared.lines.iter().zip(&colored) {
+            assert!(
+                display_width(rendered) <= display_width(source),
+                "{} colored rendering increased visible width",
+                logo.name
+            );
+        }
     }
 }
 
