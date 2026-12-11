@@ -1,16 +1,11 @@
-                     WW
-                     KX              W
-                    WO0W          NX0O
-                    NOO0NW  WNXK0OOKW
-                    W0OOOOOOOOOOOOKN
-                     N0OOOOOOO0KXW
-                       WNXXXNW
-                 NXK00000KN
-             WNK0OOOOOOOOOO0W
-           NK0OOOOOOOOOOOOOO0W
-         X0OOOOOOO00KK00OOOOOK
-       X0OOOO0KNWW      WX0OO0W
-     X0OO0XNW              KOOW
-   N00KNW                   KOW
- NKXN                       W0W
-WW                           W
+$4     *++++++++++++++++++*
+$1     $1!$2% $2%$30$2% $2% !
+$1     $1!       $2@        !
+$1     $1!$2= $20$3@$20 $2= !
+$1     $1!$3=$2*$3*$2#$3*$2*!
+$1     $1!    $20$3%$20     !
+$1     $1! $2X$3@$2%$3@$2X  !
+$1     $1!$2X $20$30$20 $2X !
+$4     *++++++++++++++++++*
+$2         HYPERBOLA     
+$3       * RUSTFETCH *   

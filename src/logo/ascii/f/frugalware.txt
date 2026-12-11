@@ -1,23 +1,11 @@
-          `++/::-.`
-         /o+++++++++/::-.`
-        `o+++++++++++++++o++/::-.`
-        /+++++++++++++++++++++++oo++/:-.``
-       .o+ooooooooooooooooooosssssssso++oo++/:-`
-       ++osoooooooooooosssssssssssssyyo+++++++o:
-      -o+ssoooooooooooosssssssssssssyyo+++++++s`
-      o++ssoooooo++++++++++++++sssyyyyo++++++o:
-     :o++ssoooooo$2/-------------$1+syyyyyo+++++oo
-    `o+++ssoooooo$2/-----$1+++++ooosyyyyyyo++++os:
-    /o+++ssoooooo$2/-----$1ooooooosyyyyyyyo+oooss
-   .o++++ssooooos$2/------------$1syyyyyyhsosssy-
-   ++++++ssooooss$2/-----$1+++++ooyyhhhhhdssssso
-  -s+++++syssssss$2/-----$1yyhhhhhhhhhhhddssssy.
-  sooooooyhyyyyyh$2/-----$1hhhhhhhhhhhddddyssy+
- :yooooooyhyyyhhhyyyyyyhhhhhhhhhhdddddyssy`
- yoooooooyhyyhhhhhhhhhhhhhhhhhhhddddddysy/
--ysooooooydhhhhhhhhhhhddddddddddddddddssy
- .-:/+osssyyyysyyyyyyyyyyyyyyyyyyyyyyssy:
-       ``.-/+oosysssssssssssssssssssssss
-               ``.:/+osyysssssssssssssh.
-                        `-:/+osyyssssyo
-                                .-:+++`
+$4     o~~~~~~~~~~~~~~~~~~o
+$1     $1|$2%$3= $3X $3=$2% |
+$1     $1|       $2+        |
+$1     $1| $2*$3=   $3=$2*  |
+$1     $1|$3#$2%$3% $3%$2%$3|
+$1     $1|    $2=$3%$2=     |
+$1     $1|  $3@  $2*  $3@   |
+$1     $1|   $2%     $2%    |
+$4     o~~~~~~~~~~~~~~~~~~o
+$2         FRUGALWARE    
+$3       + RUSTFETCH +   

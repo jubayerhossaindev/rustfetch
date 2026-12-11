@@ -1,19 +1,11 @@
-`-`
- -yys+/-`
-  `oyyyyy: /osyyyyso+:.
-    /yyyyy+`+yyyyyyyyyys/.
-    .-yyyyys.:+//+oyyyyyyyo.
-  `oy/`oyyyyy/      ./syyyyy:
-  syyys`:yyyyyo`       :yyyyy:
- /yyyyo  .syyyyy-       .yyyyy.
- yyyyy.    +yyyyy/       /yyyy/
-`yyyyy      :yyyyys`     -yyyyo
- yyyyy.      `syyyyy-    /yyyy/
- /yyyyo        /yyyyy+  .yyyyy.
-  syyyys.       -yyyyys.:yyyy:
-  `oyyyyyo-`     `oyyyyy:.sy:
-    :syyyyyyso+/++`/yyyyyo``
-      -oyyyyyyyyyyy-.syyyys.
-         -/+osyyyyso.`+yyyyy/
-                       .-/+syo`
-                             `.
+$4     +------------------+
+$1     $1|$2@$30$2%$3X$2%$30|
+$1     $1|   $3+     $3+    |
+$1     $1|$2%$3* $3% $3*$2% |
+$1     $1| $3%$2#   $2#$3%  |
+$1     $1|  $3*$2* $2*$3*   |
+$1     $1|                  |
+$1     $1|$2X$3*$2%$3%$2%$3*|
+$4     +------------------+
+$2           VENOM       
+$3       / RUSTFETCH /   

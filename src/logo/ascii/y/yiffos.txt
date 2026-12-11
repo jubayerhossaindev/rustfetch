@@ -1,19 +1,11 @@
-           NK
-            NxKXW
-            WOlcoXW
-            0olccloxNW
-            XxllllllloxOKNW
-            Nklllllllllllodk0XWW
-           N0dllllllllllllllodxOKNW
-         WKxlllllllllllllllllllooxOKN
-       WKdllllllllllllllooooooooooooo
-      Nxllllllllllllllloooooooooo$2oooo
-$1    XXNOolllllllllllloooooooooo$2oooooo
-$1  WX0xolllllllllllooooooooooo$2oooooooo
-$1XWN0xolllllllllloooooooo$2ooooooooooooo
-$1  Kkdolllllllooooddddd$2doooooooooooddo
-$1       K00XNW$2      WX0xdooooooddddddd
-                      WXOxdoooooodddd
-                         WXOxdddddddd
-                               NX0ddd
-                                 WN0d
+$4     <------------------>
+$1     $1| $2%$30   $30$2%  |
+$1     $1|    $3@$2+$3@     |
+$1     $1|  $2*  $3X  $2*   |
+$1     $1| $3X $30 $30 $3X  |
+$1     $1|$2+$3@ $3+ $3@$2+ |
+$1     $1|     $3X $3X      |
+$1     $1|$2X$3@$2@$3X$2@$3@|
+$4     <------------------>
+$2           YIFFOS      
+$3       ~ RUSTFETCH ~   

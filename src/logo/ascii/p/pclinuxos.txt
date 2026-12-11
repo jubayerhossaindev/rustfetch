@@ -1,19 +1,11 @@
-            mhhhyyyyhhhdN
-        dyssyhhhhhhhhhhhssyhN
-     Nysyhhyo/:-.....-/oyhhhssd
-   Nsshhy+.              `/shhysm
-  dohhy/                    -shhsy
- dohhs`                       /hhys
-N+hho   $2+ssssss+-   .+syhys+   $1/hhsy
-ohhh`   $2ymmo++hmm+`smmy/::+y`   $1shh+
-+hho    $2ymm-  /mmy+mms          $1:hhod
-/hh+    $2ymmhhdmmh.smm/          $1.hhsh
-+hhs    $2ymm+::-`  /mmy`    `    $1/hh+m
-yyhh-   $2ymm-       /dmdyosyd`  $1`yhh+
- ohhy`  $2://`         -/+++/-   $1ohhom
- N+hhy-                      `shhoh
-   sshho.                  `+hhyom
-    dsyhhs/.            `:ohhhoy
-      dysyhhhso///://+syhhhssh
-         dhyssyhhhhhhyssyyhN
-              mddhdhdmN
+$4     *++++++++++++++++++*
+$1     $1!$2% $2=$3X$2= $2% !
+$1     $1!  $20$3@ $3@$20   !
+$1     $1!$2X$3% $3% $3%$2X !
+$1     $1!  $3@  $2*  $3@   !
+$1     $1!    $20$3@$20     !
+$1     $1! $3X $30 $30 $3X  !
+$1     $1!$2=$30$2*$3%$2*$30!
+$4     *++++++++++++++++++*
+$2         PCLINUXOS     
+$3       * RUSTFETCH *   

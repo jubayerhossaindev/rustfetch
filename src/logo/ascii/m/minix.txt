@@ -1,17 +1,11 @@
-$2   -sdhyo+:-`                -/syymm:
-   sdyooymmNNy.     ``    .smNmmdysNd
-   odyoso+syNNmysoyhhdhsoomNmm+/osdm/
-    :hhy+-/syNNmddhddddddmNMNo:sdNd:
-     `smNNdNmmNmddddddddddmmmmmmmy`
-   `ohhhhdddddmmNNdmddNmNNmdddddmdh-
-   odNNNmdyo/:/-/hNddNy-`..-+ydNNNmd:
- `+mNho:`   smmd/ sNNh :dmms`   -+ymmo.
--od/       -m$1mm$2mo -NN+ +m$1mm$2m-       yms:
-+sms -.`    :so:  .NN+  :os/     .-`mNh:
-.-hyh+:////-     -sNNd:`    .--://ohNs-
- `:hNNNNNNNMMd/sNMmhsdMMh/ymmNNNmmNNy/
-  -+sNNNNMMNNNsmNMo: :NNmymNNNNMMMms:
-    //oydNMMMMydMMNysNMMmsMMMMMNyo/`
-       ../-yNMMy--/::/-.sMMmos+.`
-           -+oyhNsooo+omy/```
-              `::ohdmds-`
+$4     {------------------}
+$1     $1|$2X$3+$2X$30$2X$3+|
+$1     $1|       $2*        |
+$1     $1|$2@$3* $3@ $3*$2@ |
+$1     $1|$30$2#$3X $3X$2#$3|
+$1     $1|$2%$3%$2#$3%$2#$3%|
+$1     $1|   $2* $2X $2*    |
+$1     $1|$20$3*$2+ $2+$3*$2|
+$4     {------------------}
+$2           MINIX       
+$3       { RUSTFETCH }   

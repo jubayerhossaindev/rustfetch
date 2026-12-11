@@ -1,20 +1,11 @@
-$2           `:oydNNMMMMNNdyo:`
-        :yNMMMMMMMMMMMMMMMMNy:
-      :dMMMMMMMMMMMMMMMMMMMMMMd:
-     oMMMMMMMho/-....-/ohMMMMMMMo
-    oMMMMMMy.            .yMMMMMMo
-   .MMMMMMo                oMMMMMM.
-   +MMMMMm                  mMMMMM+
-   oMMMMMh                  hMMMMMo
- //hMMMMMm//$1`$2          $1`$2////mMMMMMh//
-MMMMMMMMMMM$1/$2      $1/o/`$2  $1.$2smMMMMMMMMMMM
-MMMMMMMMMMm      $1`NMN:$2    $1.$2yMMMMMMMMMM
-MMMMMMMMMMMh$1:.$2              dMMMMMMMMM
-MMMMMMMMMMMMMy$1.$2            $1-$2NMMMMMMMMM
-MMMMMMMMMMMd:$1`$2           $1-$2yNMMMMMMMMMM
-MMMMMMMMMMh$1`$2          $1./$2hNMMMMMMMMMMMM
-MMMMMMMMMM$1s$2        $1.:$2ymMMMMMMMMMMMMMMM
-MMMMMMMMMMN$1s:..-/$2ohNMMMMMMMMMMMMMMMMMM
-MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM
-MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM
- MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM
+$4     *++++++++++++++++++*
+$1     $1!$2= $2*$3X$2* $2= !
+$1     $1!$3#$2+ $2= $2+$3# !
+$1     $1! $2%$30   $30$2%  !
+$1     $1!  $30  $2*  $30   !
+$1     $1!  $2=  $3*  $2=   !
+$1     $1!$3#$2*$3#$2=$3#$2*!
+$1     $1! $2% $2* $2* $2%  !
+$4     *++++++++++++++++++*
+$2           PENTOO      
+$3       * RUSTFETCH *   

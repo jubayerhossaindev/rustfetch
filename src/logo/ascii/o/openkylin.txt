@@ -1,18 +1,11 @@
-
-             /KKK]
-            KKKKKKK`   ]KKKK\
-           KKKKK/  /KKKKKKKKK\
-          KKKK/ ,KKKKKKKKKKKK^
-  ,]KKK  =KKK` /KKKKKKOOOOOO`
-,KKKKKK  =KK  /`    [\OOOOOOO\
- \KKKKK  =K            ,OOOOOOO`
- ,KKKKK  =^              \OOOOOO
-  ,KKKK   ^               OOOOOO^
-   *KKK^                  =OOOOO^
-    OOKK^                 OOOOOO^
-    \OOOK\               /OOOOOO`
-     OOOOOO]           ,OOOOOOO^
-     ,OOOOOOOO\]   ,[OOOOOOOOO/
-       \OOOOOOOOOOOOOOOOOOOOO`
-         [OOOOOOOOOOOOOOOO/`
-            ,[OOOOOOOOO]
+$4     +------------------+
+$1     $1|$2* $2+$3+$2+ $2* |
+$1     $1| $2*$3%$2%$3%$2*  |
+$1     $1|     $2@ $2@      |
+$1     $1| $3# $3@ $3@ $3#  |
+$1     $1| $3%$2#$3@$2#$3%  |
+$1     $1|  $2#$3= $3=$2#   |
+$1     $1|  $2+  $3*  $2+   |
+$4     +------------------+
+$2         OPENKYLIN     
+$3       / RUSTFETCH /   

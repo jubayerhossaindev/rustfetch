@@ -1,20 +1,11 @@
-     'cx0XWWMMWNKOd:'.
-  .;kNMMMMMMMMMMMMMWNKd'
- 'kNMMMMMMWNNNWMMMMMMMMXo.
-,0MMMMMW0o;'..,:dKWMMMMMWx.
-OMMMMMXl.        .xNMMMMMNo
-WMMMMNl           .kWWMMMMO'
-MMMMMX;            oNWMMMMK,
-NMMMMWo           .OWMMMMMK,
-kWMMMMNd.        ,kWMMMMMMK,
-'kWMMMMWXxl:;;:okNMMMMMMMMK,
- .oXMMMMMMMWWWMMMMMMMMMMMMK,
-   'oKWMMMMMMMMMMMMMMMMMMMK,
-     .;lxOKXXXXXXXXXXXXXXXO;......
-          ................,d0000000kd:.
-                          .kMMMMMMMMMW0;
-                          .kMMMMMMMMMMMX
-                          .xMMMMMMMMMMMW
-                           cXMMMMMMMMMM0
-                            :0WMMMMMMNx,
-                             .o0NMWNOc.
+$4     o~~~~~~~~~~~~~~~~~~o
+$1     $1| $2@ $2% $2% $2@  |
+$1     $1|$3*$20 $2@ $20$3* |
+$1     $1|  $2X  $3%  $2X   |
+$1     $1|$3=$2% $20 $2%$3= |
+$1     $1| $20 $2* $2* $20  |
+$1     $1|$3#$2X$30 $30$2X$3|
+$1     $1|   $2#     $2#    |
+$4     o~~~~~~~~~~~~~~~~~~o
+$2         INSTANTOS     
+$3       + RUSTFETCH +   

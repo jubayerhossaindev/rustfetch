@@ -1,18 +1,11 @@
-            ..,,..
-      ,;odOMMMMMMMMObo:.
-  ,odOMMMMMO""''""OMMMMMObo.
-.dMMMM"      .,,.      "OMMMb,
- '0"   ,;ddMMMMMMMMbb:.   "0'
-     oOMMMMO""''""OMMMMOo
-   $2;. $1'0"    .,,.    "0' $2.:
- .OMM*   $1.odMMMMMMbo.   $2*MMO.
- MMMO     $1"0"````"0"     $2OMMM
-iOMM         $1.oo.         $2MMMi
-OMMl        $1:MMMM:        $2lMMO
-iMMM         $1'oo'         $2MMMi
- OMMb                    $2dMMO
- 'OMMO.                ,OMMO'
-   "MMMb.            ,dMMM"
-     "MMMMbgo-,,-ogdMMMM"
-        "*MMMMMMMMMM*"
-            `'""'`
+$4     #==================#
+$1     $1#   $2#     $2#    #
+$1     $1#       $2+        #
+$1     $1#       $30        #
+$1     $1#$3%$2@$3+$2=$3+$2@#
+$1     $1#$20$3=$2@$3%$2@$3=#
+$1     $1#                  #
+$1     $1#$2#$3=$2X$30$2X$3=#
+$4     #==================#
+$2          OPENWRT      
+$3       = RUSTFETCH =   

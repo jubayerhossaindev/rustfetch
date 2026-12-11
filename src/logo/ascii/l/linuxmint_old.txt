@@ -1,16 +1,11 @@
-MMMMMMMMMMMMMMMMMMMMMMMMMmds+.
-MMm----::-://////////////oymNMd+`
-MMd      $2/++                $1-sNMd:
-MMNso/`  $2dMM    `.::-. .-::.` $1.hMN:
-ddddMMh  $2dMM   :hNMNMNhNMNMNh: $1`NMm
-    NMm  $2dMM  .NMN/-+MMM+-/NMN` $1dMM
-    NMm  $2dMM  -MMm  `MMM   dMM. $1dMM
-    NMm  $2dMM  -MMm  `MMM   dMM. $1dMM
-    NMm  $2dMM  .mmd  `mmm   yMM. $1dMM
-    NMm  $2dMM`  ..`   ...   ydm. $1dMM
-    hMM- $2+MMd/-------...-:sdds  $1dMM
-    -NMm- $2:hNMNNNmdddddddddy/`  $1dMM
-    -dMNs-$2``-::::-------.``    $1dMM
-    `/dMNmy+/:-------------:/yMMM
-      ./ydNMMMMMMMMMMMMMMMMMMMMM
-          .MMMMMMMMMMMMMMMMMMM
+$4     <------------------>
+$1     $1| $2X $2X $2X $2X  |
+$1     $1|   $2X $2+ $2X    |
+$1     $1|     $2= $2=      |
+$1     $1|$3* $3%$2#$3% $3* |
+$1     $1|$2*$3X$2X$3=$2X$3X|
+$1     $1|    $2%   $2%     |
+$1     $1|$2% $2X$3=$2X $2% |
+$4     <------------------>
+$2       LINUXMINT OLD   
+$3       ~ RUSTFETCH ~   

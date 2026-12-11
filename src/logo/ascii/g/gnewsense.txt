@@ -1,12 +1,11 @@
-                     ..,,,,..
-               .oocchhhhhhhhhhccoo.
-        .ochhlllllllc hhhhhh ollllllhhco.
-    ochlllllllllll hhhllllllhhh lllllllllllhco
- .cllllllllllllll hlllllo  +hllh llllllllllllllc.
-ollllllllllhco''  hlllllo  +hllh  ``ochllllllllllo
-hllllllllc'       hllllllllllllh       `cllllllllh
-ollllllh          +llllllllllll+          hllllllo
- `cllllh.           ohllllllho           .hllllc'
-    ochllc.            ++++            .cllhco
-       `+occooo+.                .+ooocco+'
-              `+oo++++      ++++oo+'
+$4     #==================#
+$1     $1#  $2*  $3@  $2*   #
+$1     $1#    $3%$2%$3%     #
+$1     $1#    $2@$3+$2@     #
+$1     $1# $3+ $3X $3X $3+  #
+$1     $1#   $2X     $2X    #
+$1     $1#$3%$2X$3+ $3+$2X$3#
+$1     $1#   $2@     $2@    #
+$4     #==================#
+$2         GNEWSENSE     
+$3       = RUSTFETCH =   

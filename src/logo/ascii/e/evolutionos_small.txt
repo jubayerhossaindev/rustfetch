@@ -1,9 +1,11 @@
-      $2,coddoc'
-   'cddddddddddc'
- 'ddd$1OWWXXXXXXK$2ddo.
-.dddd$1OMX$2ddddddddddd.
-odddd$1OMX$2k$100O$2k$1OO$2ddddo
-.dddd$1OMX$2kOOOxOkdddd.
- .ddd$1OWW$2X$1XXXXXK$2ddd'
-   'dddddddddddd'
-      'cddddd,
+$4     {------------------}
+$1     $1|$2+$3#$2@$3@$2@$3#|
+$1     $1|       $2*        |
+$1     $1| $2*$3#   $3#$2*  |
+$1     $1|$3@$2= $2% $2=$3@ |
+$1     $1|   $3# $3@ $3#    |
+$1     $1|  $3X  $2X  $3X   |
+$1     $1| $2+ $2* $2* $2+  |
+$4     {------------------}
+$2     EVOLUTIONOS SMALL 
+$3       { RUSTFETCH }   

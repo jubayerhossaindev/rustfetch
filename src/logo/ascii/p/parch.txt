@@ -1,25 +1,11 @@
-            ,:lodddd.
-          .:clooood.
-        ;clllooooc
-      ;cclllllloo
-     .cccccllllll
-   .   ,cccclllll
-  ':::;; ccccclll;
- .:::cccccccccccll;
- ;::::ccccllllllcll:
-.;::::cccclllloool::;
-;;;::::cccclllolc::::;.
-;;;::::cccclllccc:::::;.
-;;;::::cccclccccc::::::;.
-;;;;::::::llcccccc:::::'
-;;;;:; ,clllccccccc::
-.;;  .cllllllcccccc::;::::'
-    .'''''''''',:lddoooolll
-   '.....'''',cdddooooollll
-  ........':oddddoooolllllc
-   ....';ldddddooooolllllc:
-     ,cdddddddooooollllccc
-      :ddddddoooolllllccc
-        ;ddooooolllllcc.
-           :ooollllc.
-               c'
+$4     /==================\
+$1     $1| $2X$3X   $3X$2X  |
+$1     $1|  $30  $2%  $30   |
+$1     $1|   $2=     $2=    |
+$1     $1|$3#$2X $2@ $2X$3# |
+$1     $1|   $3@ $3* $3@    |
+$1     $1| $3@$2@   $2@$3@  |
+$1     $1|$2X$30 $3@ $30$2X |
+$4     /==================\
+$2           PARCH       
+$3       [ RUSTFETCH ]   

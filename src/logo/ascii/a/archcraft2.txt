@@ -1,20 +1,11 @@
-                   -o\
-                  :ooo:
-                 .ooooo.
-                 ooooooo.
-                +oooooooo.
-               -oooooooooo.
-              --:-+oooooooo.
-             yooo+=+sooooooo.
-            yoooooosooooooooo.
-           y+ooooooooooooooooo.
-          yoooooooooooooooooooo`
-         yoooooo+oo=  :oo++ooooo`
-        :oooooo.           +ooooo-
-       -ooooooo.   .::.    +ooosoo=
-      -oooooo`    .oooo`     +os-=o=
-     =ooooooo=:    `oo+    :=ooo=--`.
-    +ooooooooos.          .=sooooooo+-
-  .+osossos+-`              `-+osososs+.
- :sss+=-:`                     `:-=+ssss:
-:=-:`                                `-=+:
+$4     #==================#
+$1     $1#$2%$3*$2=$3+$2=$3*#
+$1     $1# $3# $3% $3% $3#  #
+$1     $1#$2@$3# $3= $3#$2@ #
+$1     $1# $3% $30 $30 $3%  #
+$1     $1#   $3X $3* $3X    #
+$1     $1# $3+$2#   $2#$3+  #
+$1     $1#$2X$3+ $3# $3+$2X #
+$4     #==================#
+$2         ARCHCRAFT2    
+$3       = RUSTFETCH =   

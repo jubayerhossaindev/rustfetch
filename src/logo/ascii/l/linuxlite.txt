@@ -1,20 +1,11 @@
-          ,xXc
-      .l0MMMMMO
-   .kNMMMMM$2W$1MMMN,
-   KMMMMMM$2K$1MMMMMMo
-  'MMMMMMN$2K$1MMMMMM:
-  kMMMMMM$2O$1MMMMMMO
- .MMMMMM$20$1XMMMMMW.
- oMMMMM$2x$1MMMMMMM:
- WMMMMM$2x$1MMMMMMO
-:MMMMMM$2O$1XMMMMW
-.0MMMMM$2x$1MMMMM;
-:;cKMMW$2x$1MMMMO
-'MMWMMX$2O$1MMMMl
- kMMMMK$2O$1MMMMMX:
- .WMMMMK$2O$1WMMM0c
-  lMMMMMW$2O$1WMNd:'
-   oollXMK$2o$1Xxl;.
-     ':. .:$2 .$1'
-              $2..
-                .
+$4     *++++++++++++++++++*
+$1     $1!$2+$3*$2=$3+$2=$3*!
+$1     $1!$3X$2X$3* $3*$2X$3!
+$1     $1!   $2#     $2#    !
+$1     $1!$3*$2* $2@ $2*$3* !
+$1     $1!$2X$3+$20$3+$20$3+!
+$1     $1!$3@$2# $2= $2#$3@ !
+$1     $1!$20$30$2=$3X$2=$30!
+$4     *++++++++++++++++++*
+$2         LINUXLITE     
+$3       * RUSTFETCH *   

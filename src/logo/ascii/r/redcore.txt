@@ -1,16 +1,11 @@
-                 RRRRRRRRR
-               RRRRRRRRRRRRR
-        RRRRRRRRRR      RRRRR
-   RRRRRRRRRRRRRRRRRRRRRRRRRRR
- RRRRRRR  RRR         RRR RRRRRRRR
-RRRRR    RR                 RRRRRRRRR
-RRRR    RR     RRRRRRRR      RR RRRRRR
-RRRR   R    RRRRRRRRRRRRRR   RR   RRRRR
-RRRR   R  RRRRRRRRRRRRRRRRRR  R   RRRRR
-RRRR     RRRRRRRRRRRRRRRRRRR  R   RRRR
- RRR     RRRRRRRRRRRRRRRRRRRR R   RRRR
-  RRR    RRRRRRRRRRRRRRRRRRRR    RRRR
-    RR   RRRRRRRRRRRRRRRRRRR    RRR
-     RR   RRRRRRRRRRRRRRRRR    RRR
-       RR   RRRRRRRRRRRRRR   RR
-         R       RRRR      RR
+$4     +------------------+
+$1     $1|$2@$3=$2=$3X$2=$3=|
+$1     $1|     $3+ $3+      |
+$1     $1| $2# $2# $2# $2#  |
+$1     $1|$3+$2% $20 $2%$3+ |
+$1     $1| $30$2@$30$2@$30  |
+$1     $1|                  |
+$1     $1|$2% $2#$3=$2# $2% |
+$4     +------------------+
+$2          REDCORE      
+$3       / RUSTFETCH /   

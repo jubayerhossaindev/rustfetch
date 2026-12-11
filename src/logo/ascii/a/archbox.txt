@@ -1,19 +1,11 @@
-              ...:+oh/:::..
-         ..-/oshhhhhh`   `::::-.
-     .:/ohhhhhhhhhhhh`        `-::::.
- .+shhhhhhhhhhhhhhhhh`             `.::-.
- /`-:+shhhhhhhhhhhhhh`            .-/+shh
- /      .:/ohhhhhhhhh`       .:/ohhhhhhhh
- /           `-:+shhh`  ..:+shhhhhhhhhhhh
- /                 .:ohhhhhhhhhhhhhhhhhhh
- /                  `hhhhhhhhhhhhhhhhhhhh
- /                  `hhhhhhhhhhhhhhhhhhhh
- /                  `hhhhhhhhhhhhhhhhhhhh
- /                  `hhhhhhhhhhhhhhhhhhhh
- /      .+o+        `hhhhhhhhhhhhhhhhhhhh
- /     -hhhhh       `hhhhhhhhhhhhhhhhhhhh
- /     ohhhhho      `hhhhhhhhhhhhhhhhhhhh
- /:::+`hhhhoos`     `hhhhhhhhhhhhhhhhhs+`
-    `--/:`   /:     `hhhhhhhhhhhho/-
-             -/:.   `hhhhhhs+:-`
-                ::::/ho/-`
+$4     *++++++++++++++++++*
+$1     $1!$2%$3*$2%$3%$2%$3*!
+$1     $1!                  !
+$1     $1!   $3+ $3= $3+    !
+$1     $1!$3# $3@$2#$3@ $3# !
+$1     $1!$2X$3#$2% $2%$3#$2!
+$1     $1!$3#$2%$30$2*$30$2%!
+$1     $1! $2% $2@ $2@ $2%  !
+$4     *++++++++++++++++++*
+$2          ARCHBOX      
+$3       * RUSTFETCH *   

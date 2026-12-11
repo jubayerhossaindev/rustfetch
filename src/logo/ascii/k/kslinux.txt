@@ -1,11 +1,11 @@
-K   K U   U RRRR   ooo
-K  K  U   U R   R o   o
-KKK   U   U RRRR  o   o
-K  K  U   U R  R  o   o
-K   K  UUU  R   R  ooo
-
-$2 SSS   AAA  W   W  AAA
-S     A   A W   W A   A
- SSS  AAAAA W W W AAAAA
-    S A   A WW WW A   A
- SSS  A   A W   W A   A
+$4     .******************:
+$1     $1: $2+$3#   $3#$2+  :
+$1     $1:                  :
+$1     $1:$2@ $2+$3#$2+ $2@ :
+$1     $1:   $3=     $3=    :
+$1     $1:  $3*$2= $2=$3*   :
+$1     $1:$3= $3X$2#$3X $3= :
+$1     $1:$2X$3% $3X $3%$2X :
+$4     .******************:
+$2          KSLINUX      
+$3       < RUSTFETCH >   

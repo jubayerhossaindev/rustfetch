@@ -1,9 +1,11 @@
-      .M.:MMM
-     MMMMMMMMMM.
-    ,MMMMMMMMMMM
- .MM MMMMMMMMMMM
-MMMM   MMMMMMMMM
-MMMMMM           MM
- MMMMMMMMM     ,MMMM
-   MMMMMMMMMMMMMMMM:
-      `MMMMMMMMMMMM
+$4     o~~~~~~~~~~~~~~~~~~o
+$1     $1|$2@$3= $3X $3=$2@ |
+$1     $1|    $3%$2=$3%     |
+$1     $1|                  |
+$1     $1| $30$20   $20$30  |
+$1     $1|       $3#        |
+$1     $1|                  |
+$1     $1|$2*$3+$20$3@$20$3+|
+$4     o~~~~~~~~~~~~~~~~~~o
+$2         RHEL SMALL    
+$3       + RUSTFETCH +   

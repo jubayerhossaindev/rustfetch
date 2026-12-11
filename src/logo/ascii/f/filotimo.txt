@@ -1,20 +1,11 @@
-O      '
-lk:    ;xX.      .0K          '
-lodk   ;lldK'    .lld0O       :okX;
-lloo0  ;lllld0:  .lllllxKx    :clllkKk
-llllo, ;llllloox .clllllloxK  :cclllllx0N
-lllll, ;llllllll .cclllllllo' :cccclllllld
-cllll, ;cclllllc .ccccllllll' :cccccclllll
-cllll, ;cccllllc  ccccccllll' ::cccccclllc
-ccccl, ;cccccllc  :cccccccll' :::ccccccclc
-ccccc, ;cccccccc  ::cccccccl' :::::ccccccc
-:cccc, ;:ccccccc  ::::cccccc' :::::::ccccc
-:cccc, ;:::ccccc  ::::::cccc' :;::::::ccc:
-:::cc, ;:::::ccc  ;:::::::cc' :;;:::::::c:
-:::::, ;:::::::c  ;;:::::::c' :;;;;:::::::
-:::::, ;;::::::c  ;;;;::::::' :;;;;;::::::
-;::::, ,;;;::::c  ,;;;;;::::'  ';;;;;;::::
-';;::,   ;;;;:::    .;;;;;::'     .;;;;;::
-  ;;;,     ;;;;:       .;;;:'         ;;;:
-   ,;,       ,;:          ';'
-    .,
+$4     .******************:
+$1     $1: $2+ $2X $2X $2+  :
+$1     $1:  $3@  $20  $3@   :
+$1     $1:$2=$3@ $3X $3@$2= :
+$1     $1: $3X $3# $3# $3X  :
+$1     $1:       $3*        :
+$1     $1:       $2*        :
+$1     $1:$2*$3+$2=$3*$2=$3+:
+$4     .******************:
+$2          FILOTIMO     
+$3       < RUSTFETCH >   
