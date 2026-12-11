@@ -36,6 +36,14 @@ jobs:
       - name: Generate deterministic test fixtures
         run: bash scripts/make_fixtures.sh
 
+      - name: Check shell script syntax
+        shell: bash
+        run: |
+          set -euo pipefail
+          for script in scripts/*.sh; do
+            bash -n "$script"
+          done
+
       - name: Check formatting
         run: cargo fmt --all -- --check
 
@@ -210,7 +218,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          package=dist/rustfetch-0.1.0-1.x86_64.rpm
+          version="$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)"
+          package="dist/rustfetch-$version-1.x86_64.rpm"
           test -s "$package"
           rpm -qpi "$package"
           rpm -qp --qf '%{ARCH}\n' "$package" | grep -qx x86_64
