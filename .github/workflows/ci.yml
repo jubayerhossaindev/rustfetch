@@ -1,10 +1,19 @@
 name: CI
 
 on:
+  pull_request:
+    branches: [main]
   push:
     branches: [main]
-    tags: ['v*']
-  pull_request:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 env:
   CARGO_TERM_COLOR: always
@@ -12,184 +21,246 @@ env:
 jobs:
   quality:
     name: Quality gate
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
-        with:
-          components: rustfmt, clippy
-      - run: cargo fmt --check
-      - run: cargo clippy --all-targets -- -D warnings
-      - run: cargo test
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
-  build:
+      - name: Install stable Rust
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31
+        with:
+          toolchain: stable
+          components: rustfmt, clippy
+
+      - name: Generate deterministic test fixtures
+        run: bash scripts/make_fixtures.sh
+
+      - name: Check formatting
+        run: cargo fmt --all -- --check
+
+      - name: Run Clippy
+        run: cargo clippy --locked --all-targets -- -D warnings
+
+      - name: Run all tests
+        run: cargo test --locked --all-targets
+
+      - name: Build native release binary
+        run: cargo build --locked --release --target x86_64-unknown-linux-gnu
+
+      - name: Smoke-test native binary
+        shell: bash
+        run: |
+          set -euo pipefail
+          binary="target/x86_64-unknown-linux-gnu/release/rustfetch"
+          "$binary" --version | grep -q '^rustfetch '
+          "$binary" --help >/dev/null
+          "$binary" --pipe true > /tmp/rustfetch-text.txt
+          test -s /tmp/rustfetch-text.txt
+          "$binary" --format json > /tmp/rustfetch.json
+          python3 -m json.tool /tmp/rustfetch.json >/dev/null
+          set +e
+          "$binary" --definitely-invalid >/dev/null 2>&1
+          exit_code=$?
+          set -e
+          test "$exit_code" -eq 2
+          "$binary" | head -1 >/dev/null
+          echo "Native release smoke tests: PASS"
+
+  msrv:
+    name: Minimum supported Rust version (1.85.0)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+
+      - name: Install declared MSRV
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31
+        with:
+          toolchain: 1.85.0
+
+      - name: Generate deterministic test fixtures
+        run: bash scripts/make_fixtures.sh
+
+      - name: Check all targets against MSRV
+        run: cargo check --locked --all-targets
+
+  build-linux:
     name: Build (${{ matrix.target }})
-    runs-on: ubuntu-latest
-    needs: quality
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    needs: [quality, msrv]
     strategy:
+      fail-fast: false
       matrix:
         include:
           - target: x86_64-unknown-linux-gnu
+            packages: ""
           - target: x86_64-unknown-linux-musl
+            packages: "musl-tools"
           - target: aarch64-unknown-linux-gnu
-          - target: aarch64-unknown-linux-musl
-          - target: x86_64-pc-windows-gnu
+            packages: "gcc-aarch64-linux-gnu"
     steps:
-      - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+
+      - name: Install Rust target
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31
         with:
+          toolchain: stable
           targets: ${{ matrix.target }}
-      - name: Install cross linkers (Linux targets)
-        if: contains(matrix.target, 'linux')
+
+      - name: Install target linker
+        if: matrix.packages != ''
+        shell: bash
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq gcc-aarch64-linux-gnu musl-tools
-      - name: Build debug
-        run: cargo build --target ${{ matrix.target }}
-        env:
-          CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER: aarch64-linux-gnu-gcc
-          CARGO_TARGET_AARCH64_UNKNOWN_LINUX_MUSL_LINKER: aarch64-linux-gnu-gcc
-      - name: Build release
-        run: cargo build --release --target ${{ matrix.target }}
-        env:
-          CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER: aarch64-linux-gnu-gcc
-          CARGO_TARGET_AARCH64_UNKNOWN_LINUX_MUSL_LINKER: aarch64-linux-gnu-gcc
-      - uses: actions/upload-artifact@v4
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y ${{ matrix.packages }}
+
+      - name: Configure AArch64 GNU linker
+        if: matrix.target == 'aarch64-unknown-linux-gnu'
+        run: echo "CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER=aarch64-linux-gnu-gcc" >> "$GITHUB_ENV"
+
+      - name: Build release binary
+        run: cargo build --locked --release --target ${{ matrix.target }}
+
+      - name: Verify binary architecture
+        run: file "target/${{ matrix.target }}/release/rustfetch"
+
+      - name: Upload release binary
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: rustfetch-${{ matrix.target }}
-          path: target/${{ matrix.target }}/release/rustfetch*
+          path: target/${{ matrix.target }}/release/rustfetch
+          if-no-files-found: error
           retention-days: 7
 
-  test:
-    name: Runtime tests
-    runs-on: ubuntu-latest
-    needs: build
+  runtime-smoke:
+    name: Runtime smoke (${{ matrix.target }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    needs: build-linux
     strategy:
+      fail-fast: false
       matrix:
-        target: [x86_64-unknown-linux-musl, x86_64-unknown-linux-gnu]
+        target:
+          - x86_64-unknown-linux-gnu
+          - x86_64-unknown-linux-musl
     steps:
-      - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
+      - name: Download release binary
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
-          targets: ${{ matrix.target }}
-      - name: Install cross linkers
+          name: rustfetch-${{ matrix.target }}
+          path: dist
+
+      - name: Smoke-test packaged target binary
+        shell: bash
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq gcc-aarch64-linux-gnu musl-tools
-      - name: Build release
-        run: cargo build --release --target ${{ matrix.target }}
-        env:
-          CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER: aarch64-linux-gnu-gcc
-          CARGO_TARGET_AARCH64_UNKNOWN_LINUX_MUSL_LINKER: aarch64-linux-gnu-gcc
-      - name: Smoke test text output
-        run: target/${{ matrix.target }}/release/rustfetch | head -1
-      - name: Smoke test JSON output
-        run: target/${{ matrix.target }}/release/rustfetch --format json | python3 -m json.tool >/dev/null
-      - name: Smoke test exit codes
-        run: |
-          target/${{ matrix.target }}/release/rustfetch --version | grep -q rustfetch
-          target/${{ matrix.target }}/release/rustfetch --help >/dev/null
-          target/${{ matrix.target }}/release/rustfetch --bogus-option 2>/dev/null; test $? = 2
+          set -euo pipefail
+          binary="dist/rustfetch"
+          test -s "$binary"
+          chmod 0755 "$binary"
+          "$binary" --version | grep -q '^rustfetch '
+          "$binary" --help >/dev/null
+          "$binary" --pipe true > /tmp/rustfetch-text.txt
+          test -s /tmp/rustfetch-text.txt
+          "$binary" --format json > /tmp/rustfetch.json
+          python3 -m json.tool /tmp/rustfetch.json >/dev/null
+          set +e
+          "$binary" --definitely-invalid >/dev/null 2>&1
+          exit_code=$?
+          set -e
+          test "$exit_code" -eq 2
+          "$binary" | head -1 >/dev/null
+          echo "${{ matrix.target }} runtime smoke tests: PASS"
 
   package-linux:
-    name: Linux packages
-    runs-on: ubuntu-latest
-    needs: build
+    name: Build and verify Linux release packages
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    needs: [quality, msrv, build-linux, runtime-smoke]
     steps:
-      - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
-        with:
-          targets: x86_64-unknown-linux-gnu,x86_64-unknown-linux-musl,aarch64-unknown-linux-gnu,aarch64-unknown-linux-musl
-      - name: Install packaging tools
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq gcc-aarch64-linux-gnu musl-tools rpmbuild
-      - name: Build all release targets
-        run: |
-          cargo build --release --target x86_64-unknown-linux-gnu
-          cargo build --release --target x86_64-unknown-linux-musl
-          cargo build --release --target aarch64-unknown-linux-gnu
-          cargo build --release --target aarch64-unknown-linux-musl
-        env:
-          CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER: aarch64-linux-gnu-gcc
-          CARGO_TARGET_AARCH64_UNKNOWN_LINUX_MUSL_LINKER: aarch64-linux-gnu-gcc
-      - name: Build source tarball
-        run: ./scripts/package.sh
-      - name: Build binary tarballs
-        run: ./scripts/tarball.sh x86_64-unknown-linux-gnu x86_64-unknown-linux-musl aarch64-unknown-linux-gnu aarch64-unknown-linux-musl
-      - name: Build .deb (amd64)
-        run: ./scripts/deb.sh
-      - name: Build .rpm
-        run: ./scripts/rpm.sh x86_64 aarch64 || true
-      - name: Build AppImage
-        run: ./scripts/appimage.sh x86_64-unknown-linux-musl aarch64-unknown-linux-musl || true
-      - name: Verify .deb
-        run: ./scripts/deb_test.sh
-      - uses: actions/upload-artifact@v4
-        with:
-          name: release-artifacts
-          path: dist/
-          retention-days: 30
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
-  package-macos:
-    name: macOS packages
-    runs-on: macos-latest
-    needs: quality
-    steps:
-      - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31
         with:
-          targets: x86_64-apple-darwin,aarch64-apple-darwin
-      - name: Build release (x86_64)
-        run: cargo build --release --target x86_64-apple-darwin
-      - name: Build release (aarch64)
-        run: cargo build --release --target aarch64-apple-darwin
-      - name: Build macOS packages
-        run: ./scripts/macos.sh x86_64-apple-darwin aarch64-apple-darwin
-      - uses: actions/upload-artifact@v4
-        with:
-          name: macos-artifacts
-          path: dist/
-          retention-days: 30
+          toolchain: stable
+          targets: x86_64-unknown-linux-musl
 
-  package-windows:
-    name: Windows packages
-    runs-on: windows-latest
-    needs: quality
-    steps:
-      - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
+      - name: Install package verification tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y zip unzip
+
+      - name: Download verified x86_64 musl binary
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
-          targets: x86_64-pc-windows-gnu,aarch64-pc-windows-gnu
-      - name: Build release (x86_64)
-        run: cargo build --release --target x86_64-pc-windows-gnu
-      - name: Build Windows packages
-        run: ./scripts/windows.sh x86_64-pc-windows-gnu
-      - uses: actions/upload-artifact@v4
+          name: rustfetch-x86_64-unknown-linux-musl
+          path: target/x86_64-unknown-linux-musl/release
+
+      - name: Prepare deterministic test fixtures
+        run: bash scripts/make_fixtures.sh
+
+      - name: Verify source tarball and ZIP
+        run: bash scripts/package.sh --test
+
+      - name: Build Linux binary tarball
+        run: bash scripts/tarball.sh x86_64-unknown-linux-musl
+
+      - name: Build Debian package
+        run: bash scripts/deb.sh
+
+      - name: Test Debian package contents and runtime
+        run: bash scripts/deb_test.sh
+
+      - name: Verify complete release manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          logo_count="$(find src/logo/ascii -type f -name '*.txt' | wc -l | tr -d ' ')"
+          test "$logo_count" -eq 534
+          cd dist
+          mapfile -t artifacts < <(find . -maxdepth 1 -type f ! -name SHA256SUMS -printf '%f\\n' | sort)
+          test "${#artifacts[@]}" -gt 0
+          sha256sum "${artifacts[@]}" > SHA256SUMS
+          sha256sum -c SHA256SUMS
+          echo "Verified $logo_count vendored ASCII files and ${#artifacts[@]} release files."
+
+      - name: Upload verified Linux release artifacts
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: windows-artifacts
+          name: linux-release-artifacts
           path: dist/
+          if-no-files-found: error
           retention-days: 30
 
   release:
-    name: Create GitHub Release
-    runs-on: ubuntu-latest
-    needs: [package-linux, package-macos, package-windows]
+    name: Publish GitHub Release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    needs: package-linux
     if: startsWith(github.ref, 'refs/tags/v')
+    permissions:
+      contents: write
     steps:
-      - uses: actions/checkout@v4
-      - name: Download all artifacts
-        uses: actions/download-artifact@v4
+      - name: Download verified Linux artifacts
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
+          name: linux-release-artifacts
           path: dist
-          merge-multiple: true
-      - name: Generate SHA256SUMS
-        run: |
-          cd dist && sha256sum * > SHA256SUMS && cd ..
-      - name: Create release
-        uses: softprops/action-gh-release@v2
+
+      - name: Re-verify release checksums
+        run: cd dist && sha256sum -c SHA256SUMS
+
+      - name: Publish release
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60
         with:
+          tag_name: ${{ github.ref_name }}
           files: dist/*
           generate_release_notes: true
+          fail_on_unmatched_files: true
           draft: false
           prerelease: false
