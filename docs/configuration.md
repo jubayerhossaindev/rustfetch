@@ -41,6 +41,12 @@ invalid colours are hard errors. Duplicate keys warn and the last value wins.
 - Built-in logo artwork includes popular Linux distributions plus Android,
   Windows, macOS, BSD variants, and ChromeOS. Select OS-family logos manually
   with `--logo`; this artwork does not add non-Linux system detection.
+- The repository vendors 534 Fastfetch ASCII artwork files under
+  `src/logo/ascii/`, preserving the upstream letter-directory layout.
+  The current builtin name/alias resolver exposes a smaller, explicit subset;
+  the full collection is preserved for packaging and future catalogue work.
+  See `NOTICE` and `THIRD_PARTY_LICENSES/FASTFETCH-MIT.txt` for provenance
+  and licensing.
 - `display.color.keys/title`: named colours (black..white, bright_*), or
   `#RRGGBB`.
 - `modules`: a list of module names, or objects with `type`, `key`,
