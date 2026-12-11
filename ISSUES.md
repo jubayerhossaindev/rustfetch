@@ -1,20 +1,37 @@
 # ISSUES.md
 
-| ID | Severity | বিবরণ | Root cause | অবস্থা | প্রমাণ |
+| ID | Severity | Description | Root cause | Status | Evidence / next action |
 | --- | --- | --- | --- | --- | --- |
-| I-01 | Medium | display module এ refresh rate দেয় না (sysfs modes-এ refresh নেই) | DRM ioctl path v1-তে বাদ (DECISIONS.md D-03) | won't-fix (v1) | COMPATIBILITY.md display সারি |
-| I-02 | Low | একাধিক GPU/Disk-এ key সব সময় "GPU"/"Disk (mp)" — upstream index suffix (GPU2) মিল নাও হতে পারে | upstream key rule যাচাই করা হয়নি (এক GPU machine) | open | gpu.rs key_override |
-| I-03 | Low | packages-এ pacman branch suffix `[branch]` দেখায় না | mountinfo-based pacman db path পড়া হয় না v1-এ | open | packages.rs |
-| I-04 | Low | gsettings fallback শুধু GNOME session চিনলে চলে | dconf/gdbus direct call করা হয়নি (subprocess timeout বাঁধাই ভরসা) | open | gtk.rs |
-| I-05 | Low | rustfetch binary-র disk module overlay root-এ `/` দেখায়, upstream-ও দেখায় — তবে volumeType createTime খালি যেতে পারে যদি FS statx btime না দেয় | statx STATX_BTIME support FS-ভেদে ভিন্ন | open | disk.rs createTime |
+| I-01 | Medium | Display module refresh rate দেয় না | DRM ioctl path v1-তে বাদ | Partial / documented | COMPATIBILITY.md; future sysfs/DRM extension |
+| I-02 | Low | Multi-GPU/Disk key-তে upstream index suffix নাও থাকতে পারে | Single-device environment-এ multi-device rule যাচাই হয়নি | Open | Multi-GPU/Disk fixture যোগ |
+| I-03 | Low | Pacman output branch suffix বাদ দেয় | Pacman local database branch metadata পড়া হয় না | Open | Pacman fixture যোগ |
+| I-04 | Low | GSettings fallback GNOME session detection-এর ওপর নির্ভরশীল | Direct dconf/gdbus fallback নেই | Open | Bounded subprocess backend বিবেচনা |
+| I-05 | Low | Filesystem support না থাকলে disk createTime/volumeType খালি থাকে | STATX_BTIME filesystem-ভেদে ভিন্ন | Open / capability limit | Unsupported/null behavior document |
+| I-06 | Medium | সব 534 vendored logo CLI \`-l\` দিয়ে select করা যায় না | Builtin resolver 63টি name/alias প্রকাশ করে | Open | Safe generated name/alias catalogue যোগ, sanitization বজায় রেখে |
 
-Closed issues (fixed during development):
-- F-01 home path double-prefix (fixtures) — fixed via Context::resolve_home.
-- F-02 /proc/pid/stat comm-with-parens parse — fixed (first '(' to last ')').
-- F-03 logo loader sanitized after $-pass leaving "[31m" text — fixed order.
-- F-04 JSONC duplicate keys kept first value — fixed last-wins.
-- F-05 uptime rounding mismatch (90s) — fixed to upstream nearest-minute rule.
-- F-06 src tarball dropped 8 empty fixture dirs (proc/0, proc/1, proc/self, snap/<app>, pacman/local/<pkg>, flatpak/app/<app>) — extract করে `cargo test` চালালে packages_counts_and_order FAILED; fixed via scripts/package.sh (tar-to-tar copy preserves empty dirs + self-verify diff + --test mode); প্রমাণ: package.sh --test → 109/109 pass.
-- F-07 SHA256SUMS paths repo-root-relative (dist/) এবং src.tar.gz hash manifest-এ অনুপস্থিত — `cd dist && sha256sum -c` ব্যর্থ হতো; fixed file-relative + tarball/deb entries যোগ; প্রমাণ: `sha256sum -c` 6/6 OK.
-- F-08 .deb-তে copyright/changelog.gz/rustfetch.1.gz mode 664 (group-writable) — sandbox umask 002 gzip/heredoc ফাইলে লেগেছিল; deb.sh-এ umask 022 + সমস্ত data file mode normalize (644/755); প্রমাণ: `scripts/deb_test.sh` 35/35 PASS (এতে "all files 0644/0755" check যোগ হয়েছে)।
-- F-09 package.sh self-verify tar+zip একই verify/ dir-এ extract করত → unzip "replace?" prompt session stdin ব্লক করত (non-interactive hang); fixed আলাদা tar//zip dir + `< /dev/null` guard; প্রমাণ: package.sh --test সম্পন্ন → 109/109।
+## Closed issues fixed during CI and packaging hardening
+
+- F-06 Empty fixture directories source archive-এ হারিয়ে যেত: quality/MSRV/package
+  job-এ \`scripts/make_fixtures.sh\` দিয়ে পুনর্গঠন; source archive self-test PASS.
+- F-07 Release manifest path/checksum coverage: package workflow SHA256SUMS
+  তৈরি ও যাচাই করে।
+- F-08 Debian file permissions: Debian test এখন 0644/0755 file modes এবং
+  0755 directory modes enforce করে।
+- F-09 Source archive self-verification extraction prompt/hang: tar/zip
+  আলাদা extraction directory-তে verify করা হয়।
+- F-10 CI test fixtures missing: Quality ও MSRV jobs-এ explicit fixture
+  generation যোগ।
+- F-11 Logo render test সব logo-তে dollar color slot বাধ্যতামূলক করেছিল:
+  optional-slot ও no-slot artwork দুটোই test হয়।
+- F-12 Dynamic logo loader শুধু flat path search করত: nested letter
+  directory, legacy flat path, install-prefix path, bounded sanitized read যোগ।
+- F-13 Package script flat glob-এ 534 nested logos বাদ পড়ত: recursive
+  installer helper দিয়ে tarball, DEB, RPM এবং AppImage/macOS staging update।
+- F-14 AArch64 cross-link-এ startup file missing: \`libc6-dev-arm64-cross\`
+  যোগ; AArch64 GNU build ও architecture check PASS।
+- F-15 x86_64 musl linker implicit ছিল: workflow-তে \`musl-gcc\` explicit।
+- F-16 RPM script syntax/manifest fragile ছিল: script rewrite; RPM build,
+  architecture check, 534-logo/license manifest PASS।
+- F-17 Debian package-এ RustFetch LICENSE staging অনুপস্থিত ছিল:
+  RustFetch LICENSE, NOTICE ও Fastfetch MIT license অন্তর্ভুক্ত; Debian
+  package checks 40/40 PASS।
