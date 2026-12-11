@@ -30,12 +30,19 @@ fi
 cp "$SOURCE_TARBALL" "$TOPDIR/SOURCES/"
 cp packaging/rustfetch.spec "$TOPDIR/SPECS/"
 
+host_arch="$(rpm --eval '%{_target_cpu}')"
 for arch in "${ARCHES[@]}"; do
     case "$arch" in
         x86_64) target="x86_64-unknown-linux-musl" ;;
         aarch64) target="aarch64-unknown-linux-musl" ;;
         *) echo "rpm.sh: unsupported architecture '$arch'" >&2; exit 2 ;;
     esac
+
+    if [[ "$arch" != "$host_arch" ]]; then
+        echo "rpm.sh: RPM packaging is native-only (host=$host_arch, requested=$arch)." >&2
+        echo "Run this script on a native $arch runner." >&2
+        exit 2
+    fi
 
     binary="target/$target/release/rustfetch"
     if [[ ! -x "$binary" ]]; then
@@ -44,10 +51,7 @@ for arch in "${ARCHES[@]}"; do
     test -x "$binary"
     install -m 0644 "$binary" "$TOPDIR/SOURCES/rustfetch"
 
-    rpmbuild -bb \
-        --define "_topdir $TOPDIR" \
-        --target "$arch" \
-        "$TOPDIR/SPECS/rustfetch.spec"
+    rpmbuild -bb --define "_topdir $TOPDIR" "$TOPDIR/SPECS/rustfetch.spec"
 
     rpm_path="$TOPDIR/RPMS/$arch/rustfetch-$VERSION-1.$arch.rpm"
     if [[ ! -f "$rpm_path" ]]; then
