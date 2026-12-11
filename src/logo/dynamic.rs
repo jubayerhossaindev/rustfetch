@@ -104,10 +104,8 @@ mod tests {
 
     #[test]
     fn nested_upstream_logo_path_is_resolved_and_sanitized() {
-        let root = std::env::temp_dir().join(format!(
-            "rustfetch-dynamic-logo-{}",
-            std::process::id()
-        ));
+        let root =
+            std::env::temp_dir().join(format!("rustfetch-dynamic-logo-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&root);
         let nested = root.join("m");
         std::fs::create_dir_all(&nested).unwrap();
