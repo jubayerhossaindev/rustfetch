@@ -1,74 +1,60 @@
 # DECISIONS.md
 
-প্রতিটি সিদ্ধান্ত: প্রেক্ষাপট, বিকল্প, সিদ্ধান্ত, কারণ, ফল ও সীমাবদ্ধতা।
+Each decision records context, alternatives, choice, evidence, and known limits.
 
-## D-01 Upstream pin ও oracle build
-- প্রেক্ষাপট: master prompt tag 2.72.0 (commit 27b8f8b) pin করতে বলেছে।
-- বিকল্প: (a) নেটওয়ার্ক থেকে clone+build, (b) সন্ন্যাস — সন্ন্যাস মানে
-  behavior অনুমান (নিষিদ্ধ)।
-- সিদ্ধান্ত: `git clone --branch 2.72.0` → `reference/` (git-ignored, push
-  URL DISABLED), cmake 3.31.6 portable tarball দিয়ে oracle build।
-- প্রমাণ: `git rev-parse HEAD` = 27b8f8bb21f19241b7b68f79af49f35ad61f4edc
-  (master prompt-এর দাবির সাথে হুবহু মিলেছে); `BUILD_OK` in build-upstream.log।
-- সীমাবদ্ধতা: oracle এই এক machine-এ; desktop/hardware-heavy path যাচাই
-  এখানে সম্ভব নয়।
+## D-01 Upstream pin and oracle build
+- Pinned Fastfetch behavior oracle to tag 2.72.0, commit `27b8f8bb21f19241b7b68f79af49f35ad61f4edc`.
+- Original oracle checkout remains a local/reference-only item; no oracle source is vendored into RustFetch.
 
-## D-02 locale ক্রম upstream অনুযায়ী
-- প্রেক্ষাপট: master prompt অনুমান করেছিল LC_ALL→LC_CTYPE→LANG।
-- সিদ্ধান্ত: upstream source পড়ে প্রমাণিত ক্রম নেওয়া হয়েছে: LC_ALL → LANG →
-  setlocale(LC_TIME) (reference/src/detection/locale/locale_linux.c); এখানে
-  env-only → LC_ALL → LANG → "C"।
-- ফল: oracle-এর সাথে output মেলে ("C")। DECISIONS হিসেবে নথিভুক্ত।
+## D-02 Locale order follows upstream
+- Use LC_ALL, then LANG, then the C locale, matching the examined upstream behavior.
 
-## D-03 display module: sysfs path, DRM ioctl বাদ (v1)
-- প্রেক্ষাপট: upstream DRM ioctl (MODE_GETRESOURCES/EDID) ব্যবহার করে;
-  sandbox headless (ls /sys/class/drm খালি) — ioctl path টেস্ট করার উপায় নেই।
-- বিকল্প: (a) ioctl FFI লিখে untested রাখা, (b) sysfs mirror
-  (status/modes/edid) + EDID parser — fixture-testable, container-safe।
-- সিদ্ধান্ত: (b); refresh rate ও scale বাদ → COMPATIBILITY.md "partial"।
-- ফল: connector/resolution/monitor-name/size কাজ করে; DRM ioctl ROADMAP-এ।
+## D-03 Display module uses sysfs for v1
+- Use fixture-testable sysfs data; DRM ioctl refresh-rate retrieval remains outside v1.
+- Status remains partial in COMPATIBILITY.md.
 
-## D-04 disk module: upstream isPhysicalDevice হুবহু প্রতিলিপি
-- প্রেক্ষাপট: প্রথম সংস্করণে fstype-list filter ভুল ছিল (tmpfs দেখাচ্ছিল,
-  oracle দেখায় না)।
-- সিদ্ধান্ত: upstream detection/disk/disk_linux.c-এর নিয়ম আক্ষরিকভাবে
-  পুনর্বাসন: "/" সবসময়, "none" বাদ, 9p drvfs-only, zfs/sshfs রাখা,
-  fsname /dev/ না হলে বাদ, loop/ram/fd বাদ, bedrock বাদ + hideFolders
-  (/efi:/boot:/boot/*) + mountFrom-dedupe (subvolume) + volumeType +
-  statx birth time।
-- ফল: oracle-এর সাথে হুবহু মিল (overlay "/" only, "used/total (pct) - fs")।
+## D-04 Disk module follows the upstream physical-device rules
+- Keep the documented mount filtering, dedupe and filesystem-specific behavior.
 
-## D-05 JSON result shape upstream অনুযায়ী
-- সিদ্ধান্ত: প্রতিটি module-এর JSON field নাম/ক্রম/ধরন oracle JSON থেকে নেওয়া
-  (OS: buildID..versionID; Kernel: architecture..pageSize; CPU nested
-  cores/frequency; Disk bytes{free,total}/files{total,used}; LocalIp list;
-  Swap/Battery/PowerAdapter `[]`; Locale scalar; Break/Separator/Colors
-  "Unsupported for JSON format" error)।
-- ফল: 29/29 shape match। সীমাবদ্ধতা: upstream swap-এ swap থাকলে কী আসে তা
-  এই machine-এ যাচাই অসম্ভব (no swap)।
+## D-05 JSON result shapes follow upstream
+- Module output types and field names are checked against the Fastfetch 2.72.0 oracle where the host environment allows.
 
-## D-06 নিজস্ব ASCII logo (upstream থেকে কপি নয়)
-- প্রেক্ষাপট: upstream logo ফাইলগুলো ট্রেডমার্কযুক্ত আর্ট; master prompt
-  copy-with-notice অনুমতি দেয়, তবে নেটওয়ার্ক ছাড়াও নিজে আঁকা সম্ভব।
-- সিদ্ধান্ত: ১৫টি সরলীকৃত মৌলিক আর্ট (`$1..$9` রং slot সহ) + NOTICE-এ
-  উৎস/অস্বীকৃতি।
-- ফল: ট্রেডমার্কঝুঁকি কম; দুর্বলতা: দেখতে upstream-এর মতো হুবহু নয়।
+## D-06 Vendor the Fastfetch ASCII collection with attribution
+- Context: the original small RustFetch logo set was insufficient for the requested 1:1 collection replacement.
+- Decision: replace the prior RustFetch ASCII assets with the 534 `.txt` files from Fastfetch `src/logo/ascii/`, preserving their exact contents and directory hierarchy.
+- Upstream source: https://github.com/fastfetch-cli/fastfetch
+- Pinned import source commit: `32105b24a27947cd44998cbc6773df2db4f19fc5` (dev ref at import time).
+- Evidence: Git blob SHA equality and GitHub Actions byte-for-byte comparison for all 534 files.
+- Licensing: preserve Fastfetch MIT text in `THIRD_PARTY_LICENSES/FASTFETCH-MIT.txt`; `NOTICE` and README credit the source and state that RustFetch is independent.
+- Limit: current CLI builtin resolver exposes a maintained subset of 63 names/aliases; the full art files are vendored and packaged.
 
-## D-07 rpm/shell-version শুধু fixed-argv subprocess, timeout বাধ্যতামূলক
-- কারণ: shell injection ও hang দুটোই untrusted-path ঝুঁকি (section 22)।
-- সিদ্ধান্ত: subprocess.rs — spawn→poll→kill loop, 300ms-2s deadline; shell
-  module 300ms, rpm 2s; fixture-root mode-এ rpm বাদ (deterministic tests)।
+## D-07 Subprocess execution is fixed-argv and time-bounded
+- Keep shell execution out of the probe path; enforce explicit process timeouts.
 
-## D-08 catch_unwind + panic hook
-- সিদ্ধান্ত: প্রতি module আবাসন `catch_unwind(AssertUnwindSafe)` → panic
-  ModuleError::Unsupported হয়; binary panic hook বার্তা stderr-এ।
-- কারণ: NFR-01 (কোনো input-এ panic নয়) — panic হলেও পুরো প্রক্রিয়া বাঁচে।
+## D-08 Per-module panic containment
+- Catch module panics at the module boundary so one failed probe does not terminate the entire process.
+- A panic remains a bug and should be fixed at the root cause.
 
-## D-09 rust-toolchain.toml + edition 2024
-- সিদ্ধান্ত: stable 1.100.1, edition 2024, `panic = "unwind"`, lto fat,
-  codegen-units 1, strip true। Cargo.lock commit করা।
-- ফল: libc ছাড়া কোনো runtime dependency নেই (Cargo.toml প্রমাণ)।
+## D-09 Rust 2024 and locked dependency state
+- Keep edition 2024, the declared Rust 1.85 MSRV, Cargo.lock, and libc as the only runtime crate dependency.
 
-## D-10 বাংলা রিপোর্ট, English code/docs
-- কারণ: master prompt section 31 চূড়ান্ত রিপোর্ট বাংলায় চায়; খোলা উৎসের
-  convention অনুযায়ী code/docs English।
+## D-10 Bangla reporting, English source/docs
+- User-facing reports are in Bangla; repository source and engineering documentation remain English unless a document already uses Bangla.
+
+## D-11 GitHub Actions security and job boundaries
+- Use least-privilege workflow permissions: read-only contents globally; write contents only for tag release publication.
+- Pin third-party Actions to full commit SHAs.
+- Separate quality/MSRV gates, target builds, artifact runtime smoke, Linux package verification, and tag-only GitHub Release publication.
+- Use per-PR concurrency cancellation and job timeouts.
+
+## D-12 Reproducible fixture and package verification
+- Run `scripts/make_fixtures.sh` in every test job because Git does not preserve empty fixture directories.
+- Run `bash -n scripts/*.sh` before cargo gates.
+- Linux package installation uses `scripts/install-logos.sh` to preserve all nested upstream logo paths and byte-verify 534 files.
+- Debian package verification covers 40 checks; RPM verification inspects its architecture and all 534 logo paths.
+- Create and verify a SHA-256 manifest for uploaded Linux release artifacts.
+
+## D-13 Dynamic logo loading supports the vendored hierarchy
+- Keep legacy flat logo files supported while resolving the upstream letter-folder layout.
+- Apply the same bounded read and terminal-control sanitization path used for explicit user logos.
+- Resolve installation-prefix data paths for portable AppDir layouts.
