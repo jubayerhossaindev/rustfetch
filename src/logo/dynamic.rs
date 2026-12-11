@@ -28,8 +28,11 @@ pub fn logo_data_dirs() -> Vec<PathBuf> {
     dirs.push(PathBuf::from("/usr/local/share/rustfetch/logos"));
     dirs.push(PathBuf::from("/usr/share/rustfetch/logos"));
 
-    // Beside the binary (useful for portable/AppImage installs).
+    // Relative to the installation prefix (e.g. AppDir/usr/share).
     if let Ok(exe) = std::env::current_exe() {
+        if let Some(directory) = binary_prefix_logo_dir(&exe) {
+            dirs.push(directory);
+        }
         if let Some(parent) = exe.parent() {
             dirs.push(parent.join("share/rustfetch/logos"));
             dirs.push(parent.join("logos"));
@@ -37,6 +40,14 @@ pub fn logo_data_dirs() -> Vec<PathBuf> {
     }
 
     dirs
+}
+
+/// Resolve share/rustfetch/logos from an executable installed as PREFIX/bin/name.
+fn binary_prefix_logo_dir(executable: &Path) -> Option<PathBuf> {
+    executable
+        .parent()?
+        .parent()
+        .map(|prefix| prefix.join("share").join("rustfetch").join("logos"))
 }
 
 /// Resolve the legacy flat path first, then the upstream Fastfetch
@@ -99,6 +110,21 @@ mod tests {
         assert!(
             dirs.iter()
                 .any(|d| d.as_os_str() == "/usr/share/rustfetch/logos")
+        );
+        assert!(
+            dirs.iter()
+                .any(|d| d.as_os_str() == "/usr/local/share/rustfetch/logos")
+        );
+    }
+
+    #[test]
+    fn appimage_prefix_resolves_bundled_logo_directory() {
+        let executable = Path::new("/opt/rustfetch.AppDir/usr/bin/rustfetch");
+        assert_eq!(
+            binary_prefix_logo_dir(executable),
+            Some(PathBuf::from(
+                "/opt/rustfetch.AppDir/usr/share/rustfetch/logos"
+            ))
         );
     }
 
