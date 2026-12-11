@@ -99,6 +99,8 @@ mkdir -p "\$BIN_DIR" "\$MAN_DIR" "\$LOGO_DIR" "\$THIRD_PARTY_LICENSE_DIR"
 
 install -m 0755 bin/rustfetch "\$BIN_DIR/rustfetch"
 install -m 0644 usr/share/man/man1/rustfetch.1.gz "\$MAN_DIR/rustfetch.1.gz"
+install -m 0644 usr/share/doc/rustfetch/README "\$DOC_DIR/README"
+install -m 0644 usr/share/doc/rustfetch/LICENSE "\$DOC_DIR/LICENSE"
 install -m 0644 usr/share/doc/rustfetch/NOTICE "\$DOC_DIR/NOTICE"
 install -m 0644 usr/share/doc/rustfetch/third-party-licenses/FASTFETCH-MIT.txt "\$THIRD_PARTY_LICENSE_DIR/FASTFETCH-MIT.txt"
 cp -a usr/share/rustfetch/logos/. "\$LOGO_DIR/"
@@ -118,11 +120,14 @@ set -euo pipefail
 PREFIX="\${PREFIX:-/usr/local}"
 BIN_DIR="\$PREFIX/bin"
 MAN_DIR="\$PREFIX/share/man/man1"
+LOGO_DIR="\$PREFIX/share/rustfetch/logos"
+DOC_DIR="\$PREFIX/share/doc/rustfetch"
 
 echo "Uninstalling rustfetch from \$PREFIX"
 
 rm -f "\$BIN_DIR/rustfetch"
 rm -f "\$MAN_DIR/rustfetch" "\$MAN_DIR/rustfetch.1.gz"
+rm -rf "\$LOGO_DIR" "\$DOC_DIR"
 
 echo "rustfetch uninstalled"
 UNINSTALL_EOF
