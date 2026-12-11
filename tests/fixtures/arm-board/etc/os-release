@@ -1,0 +1,4 @@
+NAME="Raspbian GNU/Linux"
+PRETTY_NAME="Raspbian GNU/Linux 12 (bookworm)"
+ID=raspbian
+ID_LIKE=debian

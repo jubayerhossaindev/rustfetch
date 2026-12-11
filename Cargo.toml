@@ -1,0 +1,30 @@
+[package]
+name = "rustfetch"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "A fast, small and safe Linux system information tool in the spirit of fastfetch"
+license = "MIT"
+authors = ["Jubayer Hossain"]
+repository = "https://github.com/jubayerhossain/rustfetch"
+
+[dependencies]
+libc = "0.2"
+
+[lib]
+name = "rustfetch"
+path = "src/lib.rs"
+
+[[bin]]
+name = "rustfetch"
+path = "src/main.rs"
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+strip = true
+panic = "unwind"
+
+[workspace]
+members = ["."]
+exclude = ["fuzz"]

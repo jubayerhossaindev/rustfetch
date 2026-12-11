@@ -1,0 +1,5 @@
+24 1 8:1 / / rw,relatime - ext4 /dev/sda1 rw
+25 24 0:6 / /proc rw,nosuid - proc proc rw
+26 24 0:20 / /dev rw,nosuid - tmpfs tmpfs mode=755
+27 24 8:2 / /home rw,relatime - ext4 /dev/sdb1 rw
+28 24 0:21 / /run rw,nosuid - tmpfs tmpfs rw

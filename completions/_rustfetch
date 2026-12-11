@@ -1,0 +1,23 @@
+#compdef rustfetch
+# rustfetch Zsh completion
+
+_rustfetch() {
+    local -a modules
+    modules=(title separator os host kernel uptime packages shell display de wm
+             wmtheme theme icons font cursor terminal terminalfont cpu gpu memory
+             swap disk localip battery poweradapter locale break colors)
+
+    _arguments -S \
+        '(-c --config)'{-c,--config}'[config file]:file:_files' \
+        '(-s --structure)'{-s,--structure}'[select and order modules]:module:(($modules))' \
+        '(-l --logo)'{-l,--logo}'[builtin logo, file, or none]:logo:(auto none arch debian ubuntu fedora opensuse mint manjaro nixos alpine void gentoo pop kali endeavouros almalinux rocky centos rhel oraclelinux zorin elementary mxlinux garuda raspbian android windows macos freebsd openbsd netbsd dragonflybsd chromeos nobara artix arcolinux slackware devuan mageia solus deepin kdeneon parrot tails bazzite steamos puppy antix clearlinux blackarch archcraft peppermint bodhi haiku solaris illumos openindiana aix freedos reactos plan9 hurd ios generic)' \
+        '--format[output format]:format:(text json)' \
+        '--gen-config[write example config]:file:_files' \
+        '--print-structure[print default module structure]' \
+        '--pipe[force pipe mode]:bool:(true false)' \
+        '--stat[print per-module timings]' \
+        '(-h --help)'{-h,--help}'[show help]' \
+        '(-V --version)'{-V,--version}'[show version]'
+}
+
+_rustfetch "$@"

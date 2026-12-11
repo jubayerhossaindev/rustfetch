@@ -1,0 +1,4 @@
+processor       : 0
+model name      : ARMv7 Processor rev 3 (v7l)
+BogoMIPS        : 108.00
+Hardware        : BCM2835

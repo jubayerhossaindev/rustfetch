@@ -1,0 +1,32 @@
+rustfetch — notices and third-party material
+========================================
+
+Behaviour reference
+-------------------
+rustfetch follows the behaviour of fastfetch (https://github.com/fastfetch-cli/fastfetch),
+which is MIT licensed and Copyright Karl "Carter" Chen and contributors.
+No source code was copied from fastfetch; the upstream sources under
+`reference/` (git-ignored, read-only clone of tag 2.72.0, commit 27b8f8bb)
+were used only to study detection and formatting behaviour, as documented in
+DECISIONS.md. rustfetch is not affiliated with or endorsed by the fastfetch project.
+
+ASCII logos
+-----------
+All ASCII logos embedded from `src/logo/ascii/*.txt` are original simplified
+artwork drawn for rustfetch, inspired by the visual identity of each distribution
+or OS family.
+They are not copies of upstream fastfetch logo files. Distribution names and
+logos are trademarks of their respective owners; the artwork is provided for
+identification only.
+
+Format and value rules
+----------------------
+Number formatting (IEC binary units, two decimals), duration phrasing
+("1 hour, 2 mins"), package manager output order and JSON result shapes
+follow the fastfetch 2.72.0 behaviour, re-implemented in Rust from scratch.
+
+Dependencies
+------------
+- libc (MIT/Apache-2.0) — libc function signatures for Linux.
+- libfuzzer-sys (dev-only, fuzz/ workspace, container-only) — Apache-2.0/MIT.
+No other dependencies.

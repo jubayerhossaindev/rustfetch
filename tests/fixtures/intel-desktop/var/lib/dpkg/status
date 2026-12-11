@@ -1,0 +1,11 @@
+Package: bash
+Status: install ok installed
+
+Package: coreutils
+Status: install ok installed
+
+Package: dpkg
+Status: install ok installed
+
+Package: notinstalled
+Status: deinstall ok config-files

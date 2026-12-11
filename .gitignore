@@ -1,0 +1,7 @@
+/target
+/build-upstream
+/build-upstream.log
+/reference
+/fuzz/target
+/fuzz/Cargo.lock
+*.swp

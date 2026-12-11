@@ -1,0 +1,84 @@
+.TH RUSTFETCH 1 "December 2026" "rustfetch 0.1.0" "User Commands"
+.\" rustfetch manual page
+.SH NAME
+rustfetch \- fast, small and safe Linux system information tool
+.SH SYNOPSIS
+.B rustfetch
+[\fIOPTIONS\fR]
+.SH DESCRIPTION
+.B rustfetch
+prints a distribution logo next to operating system, hardware and desktop
+information in the terminal. It follows the behaviour of fastfetch and is
+an independent Rust implementation with the MIT license. Its only runtime
+dependency is libc; every value is read from /proc, /sys and libc calls.
+.SH OPTIONS
+.TP
+.BR \-c ", " \-\-config " " \fIPATH|none\fR
+Use the given JSONC config file. \fBnone\fR skips config lookup entirely.
+.TP
+.BR \-s ", " \-\-structure " " \fIa:b:c\fR
+Select and order modules, separated by colons.
+.TP
+.BR \-l ", " \-\-logo " " \fINAME|PATH|none\fR
+Builtin logo by name (Linux distributions and OS families such as windows,
+macos, android, freebsd, chromeos), a text logo file, or \fBnone\fR.
+Non-Linux logos are manual artwork only; system detection remains Linux-only.
+.TP
+.B \-\-format \fItext|json\fR
+Output format. JSON omits the logo and emits one object per module.
+.TP
+.B \-\-gen-config " " [\fIPATH\fR]
+Write a commented example config. Refuses to overwrite existing files.
+.TP
+.B \-\-print-structure
+Print the default module structure and exit.
+.TP
+.B \-\-pipe " " \fItrue|false\fR
+Force pipe mode (plain output) or force colours even when not a tty.
+.TP
+.B \-\-stat
+Print per-module timings and failure reasons to stderr.
+.TP
+.BR \-h ", " \-\-help
+Show help.
+.TP
+.BR \-V ", " \-\-version
+Show version.
+.SH EXIT STATUS
+.TP
+.B 0
+Success (even when some modules found no data).
+.TP
+.B 1
+Config or runtime error.
+.TP
+.B 2
+Invalid command line arguments.
+.SH ENVIRONMENT
+.TP
+.B NO_COLOR
+Disable colours unless \-\-pipe false is given.
+.TP
+.B XDG_CONFIG_HOME, HOME
+Config lookup: $XDG_CONFIG_HOME/rustfetch/config.jsonc, else
+~/.config/rustfetch/config.jsonc.
+.SH FILES
+.TP
+.I ~/.config/rustfetch/config.jsonc
+Default configuration (JSONC).
+.SH EXAMPLES
+.TP
+rustfetch
+Default output with logo and default modules.
+.TP
+rustfetch \-\-format json
+Machine-readable output.
+.TP
+rustfetch \-s "os:kernel:cpu:memory"
+Custom module selection.
+.SH SEE ALSO
+Upstream project: https://github.com/fastfetch-cli/fastfetch
+.PP
+rustfetch documentation: docs/configuration.md, docs/architecture.md
+.SH AUTHOR
+Jubayer Hossain and rustfetch contributors. MIT licensed.

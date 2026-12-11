@@ -1,0 +1,49 @@
+[package]
+name = "rustfetch-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2024"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+
+[dependencies.rustfetch]
+path = ".."
+
+[[bin]]
+name = "jsonc_config"
+path = "fuzz_targets/jsonc_config.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "format_string"
+path = "fuzz_targets/format_string.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "os_release"
+path = "fuzz_targets/os_release.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "mountinfo"
+path = "fuzz_targets/mountinfo.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "edid"
+path = "fuzz_targets/edid.rs"
+test = false
+doc = false
+bench = false
