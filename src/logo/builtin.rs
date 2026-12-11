@@ -95,7 +95,7 @@ pub static LOGOS: &[BuiltinLogo] = &[
     BuiltinLogo {
         name: "arch",
         aliases: &["archarm", "arch32"],
-        art: include_str!("ascii/arch.txt"),
+        art: include_str!("ascii/a/arch.txt"),
         palette: [
             "bright_cyan",
             "cyan",
@@ -111,7 +111,7 @@ pub static LOGOS: &[BuiltinLogo] = &[
     BuiltinLogo {
         name: "debian",
         aliases: &["kali"],
-        art: include_str!("ascii/debian.txt"),
+        art: include_str!("ascii/d/debian.txt"),
         palette: [
             "bright_red",
             "red",
@@ -127,7 +127,7 @@ pub static LOGOS: &[BuiltinLogo] = &[
     BuiltinLogo {
         name: "ubuntu",
         aliases: &["ubuntu-core", "kubuntu", "xubuntu", "lubuntu"],
-        art: include_str!("ascii/ubuntu.txt"),
+        art: include_str!("ascii/u/ubuntu.txt"),
         palette: [
             "bright_yellow",
             "yellow",
@@ -143,7 +143,7 @@ pub static LOGOS: &[BuiltinLogo] = &[
     BuiltinLogo {
         name: "fedora",
         aliases: &[],
-        art: include_str!("ascii/fedora.txt"),
+        art: include_str!("ascii/f/fedora.txt"),
         palette: [
             "bright_blue",
             "blue",
@@ -159,7 +159,7 @@ pub static LOGOS: &[BuiltinLogo] = &[
     BuiltinLogo {
         name: "opensuse",
         aliases: &["suse", "geckolinux"],
-        art: include_str!("ascii/opensuse.txt"),
+        art: include_str!("ascii/o/opensuse.txt"),
         palette: [
             "bright_green",
             "green",
@@ -175,7 +175,7 @@ pub static LOGOS: &[BuiltinLogo] = &[
     BuiltinLogo {
         name: "mint",
         aliases: &["linuxmint"],
-        art: include_str!("ascii/mint.txt"),
+        art: include_str!("ascii/l/linuxmint.txt"),
         palette: [
             "bright_green",
             "green",
@@ -191,7 +191,7 @@ pub static LOGOS: &[BuiltinLogo] = &[
     BuiltinLogo {
         name: "manjaro",
         aliases: &["manjaro-arm"],
-        art: include_str!("ascii/manjaro.txt"),
+        art: include_str!("ascii/m/manjaro.txt"),
         palette: [
             "bright_green",
             "green",
@@ -207,7 +207,7 @@ pub static LOGOS: &[BuiltinLogo] = &[
     BuiltinLogo {
         name: "nixos",
         aliases: &["nix"],
-        art: include_str!("ascii/nixos.txt"),
+        art: include_str!("ascii/n/nixos.txt"),
         palette: [
             "bright_blue",
             "blue",
@@ -223,7 +223,7 @@ pub static LOGOS: &[BuiltinLogo] = &[
     BuiltinLogo {
         name: "alpine",
         aliases: &["alpinelinux", "postmarketos"],
-        art: include_str!("ascii/alpine.txt"),
+        art: include_str!("ascii/a/alpine.txt"),
         palette: [
             "bright_cyan",
             "cyan",
@@ -239,7 +239,7 @@ pub static LOGOS: &[BuiltinLogo] = &[
     BuiltinLogo {
         name: "void",
         aliases: &["voidlinux"],
-        art: include_str!("ascii/void.txt"),
+        art: include_str!("ascii/v/void.txt"),
         palette: [
             "bright_green",
             "green",
@@ -255,7 +255,7 @@ pub static LOGOS: &[BuiltinLogo] = &[
     BuiltinLogo {
         name: "gentoo",
         aliases: &["funtoo"],
-        art: include_str!("ascii/gentoo.txt"),
+        art: include_str!("ascii/g/gentoo.txt"),
         palette: [
             "bright_magenta",
             "magenta",
@@ -271,7 +271,7 @@ pub static LOGOS: &[BuiltinLogo] = &[
     BuiltinLogo {
         name: "pop",
         aliases: &["popos", "pop_os"],
-        art: include_str!("ascii/pop.txt"),
+        art: include_str!("ascii/p/pop.txt"),
         palette: [
             "bright_cyan",
             "cyan",
@@ -287,7 +287,7 @@ pub static LOGOS: &[BuiltinLogo] = &[
     BuiltinLogo {
         name: "kali",
         aliases: &["kali-linux"],
-        art: include_str!("ascii/kali.txt"),
+        art: include_str!("ascii/k/kali.txt"),
         palette: [
             "bright_blue",
             "blue",
@@ -303,7 +303,7 @@ pub static LOGOS: &[BuiltinLogo] = &[
     BuiltinLogo {
         name: "endeavouros",
         aliases: &["eos"],
-        art: include_str!("ascii/endeavouros.txt"),
+        art: include_str!("ascii/e/endeavouros.txt"),
         palette: [
             "bright_magenta",
             "magenta",
@@ -319,7 +319,7 @@ pub static LOGOS: &[BuiltinLogo] = &[
     BuiltinLogo {
         name: "almalinux",
         aliases: &["alma"],
-        art: include_str!("ascii/almalinux.txt"),
+        art: include_str!("ascii/a/almalinux.txt"),
         palette: [
             "bright_green",
             "green",
@@ -335,7 +335,7 @@ pub static LOGOS: &[BuiltinLogo] = &[
     BuiltinLogo {
         name: "rocky",
         aliases: &["rockylinux"],
-        art: include_str!("ascii/rocky.txt"),
+        art: include_str!("ascii/r/rocky.txt"),
         palette: [
             "bright_green",
             "green",
@@ -351,7 +351,7 @@ pub static LOGOS: &[BuiltinLogo] = &[
     BuiltinLogo {
         name: "centos",
         aliases: &["centos-stream", "centoslinux"],
-        art: include_str!("ascii/centos.txt"),
+        art: include_str!("ascii/c/centos.txt"),
         palette: [
             "bright_blue",
             "blue",
@@ -367,7 +367,7 @@ pub static LOGOS: &[BuiltinLogo] = &[
     BuiltinLogo {
         name: "rhel",
         aliases: &["redhat", "redhatenterpriseserver"],
-        art: include_str!("ascii/rhel.txt"),
+        art: include_str!("ascii/r/rhel.txt"),
         palette: [
             "bright_red",
             "red",
@@ -383,7 +383,7 @@ pub static LOGOS: &[BuiltinLogo] = &[
     BuiltinLogo {
         name: "oraclelinux",
         aliases: &["oracle", "ol"],
-        art: include_str!("ascii/oraclelinux.txt"),
+        art: include_str!("ascii/o/oracle.txt"),
         palette: [
             "bright_red",
             "red",
@@ -399,7 +399,7 @@ pub static LOGOS: &[BuiltinLogo] = &[
     BuiltinLogo {
         name: "zorin",
         aliases: &["zorinos"],
-        art: include_str!("ascii/zorin.txt"),
+        art: include_str!("ascii/z/zorin.txt"),
         palette: [
             "bright_cyan",
             "cyan",
@@ -415,7 +415,7 @@ pub static LOGOS: &[BuiltinLogo] = &[
     BuiltinLogo {
         name: "elementary",
         aliases: &["elementaryos"],
-        art: include_str!("ascii/elementary.txt"),
+        art: include_str!("ascii/e/elementary.txt"),
         palette: [
             "bright_blue",
             "blue",
@@ -431,7 +431,7 @@ pub static LOGOS: &[BuiltinLogo] = &[
     BuiltinLogo {
         name: "mxlinux",
         aliases: &["mx"],
-        art: include_str!("ascii/mxlinux.txt"),
+        art: include_str!("ascii/m/mx.txt"),
         palette: [
             "bright_cyan",
             "cyan",
@@ -447,7 +447,7 @@ pub static LOGOS: &[BuiltinLogo] = &[
     BuiltinLogo {
         name: "garuda",
         aliases: &["garuda-linux"],
-        art: include_str!("ascii/garuda.txt"),
+        art: include_str!("ascii/g/garuda.txt"),
         palette: [
             "bright_magenta",
             "magenta",
@@ -463,7 +463,7 @@ pub static LOGOS: &[BuiltinLogo] = &[
     BuiltinLogo {
         name: "raspbian",
         aliases: &["raspios", "raspberrypi"],
-        art: include_str!("ascii/raspbian.txt"),
+        art: include_str!("ascii/r/raspbian.txt"),
         palette: [
             "bright_red",
             "red",
@@ -479,7 +479,7 @@ pub static LOGOS: &[BuiltinLogo] = &[
     BuiltinLogo {
         name: "android",
         aliases: &["android-x86"],
-        art: include_str!("ascii/android.txt"),
+        art: include_str!("ascii/a/android.txt"),
         palette: [
             "bright_green",
             "green",
@@ -495,7 +495,7 @@ pub static LOGOS: &[BuiltinLogo] = &[
     BuiltinLogo {
         name: "windows",
         aliases: &["win"],
-        art: include_str!("ascii/windows.txt"),
+        art: include_str!("ascii/w/windows.txt"),
         palette: [
             "bright_blue",
             "blue",
@@ -511,7 +511,7 @@ pub static LOGOS: &[BuiltinLogo] = &[
     BuiltinLogo {
         name: "macos",
         aliases: &["mac", "osx", "darwin"],
-        art: include_str!("ascii/macos.txt"),
+        art: include_str!("ascii/m/macos.txt"),
         palette: [
             "bright_white",
             "white",
@@ -527,7 +527,7 @@ pub static LOGOS: &[BuiltinLogo] = &[
     BuiltinLogo {
         name: "freebsd",
         aliases: &[],
-        art: include_str!("ascii/freebsd.txt"),
+        art: include_str!("ascii/f/freebsd.txt"),
         palette: [
             "bright_red",
             "red",
@@ -543,7 +543,7 @@ pub static LOGOS: &[BuiltinLogo] = &[
     BuiltinLogo {
         name: "openbsd",
         aliases: &[],
-        art: include_str!("ascii/openbsd.txt"),
+        art: include_str!("ascii/o/openbsd.txt"),
         palette: [
             "bright_yellow",
             "yellow",
@@ -559,7 +559,7 @@ pub static LOGOS: &[BuiltinLogo] = &[
     BuiltinLogo {
         name: "netbsd",
         aliases: &[],
-        art: include_str!("ascii/netbsd.txt"),
+        art: include_str!("ascii/n/netbsd.txt"),
         palette: [
             "bright_red",
             "red",
@@ -575,7 +575,7 @@ pub static LOGOS: &[BuiltinLogo] = &[
     BuiltinLogo {
         name: "dragonflybsd",
         aliases: &["dragonfly"],
-        art: include_str!("ascii/dragonflybsd.txt"),
+        art: include_str!("ascii/d/dragonfly.txt"),
         palette: [
             "bright_red",
             "red",
@@ -591,7 +591,7 @@ pub static LOGOS: &[BuiltinLogo] = &[
     BuiltinLogo {
         name: "chromeos",
         aliases: &["chromiumos", "chromebook"],
-        art: include_str!("ascii/chromeos.txt"),
+        art: include_str!("ascii/c/chrom.txt"),
         palette: [
             "bright_red",
             "blue",
@@ -607,187 +607,187 @@ pub static LOGOS: &[BuiltinLogo] = &[
     BuiltinLogo {
         name: "nobara",
         aliases: &["nobara-project"],
-        art: include_str!("ascii/nobara.txt"),
+        art: include_str!("ascii/n/nobara.txt"),
         palette: PALETTE_MAGENTA,
     },
     BuiltinLogo {
         name: "artix",
         aliases: &["artixlinux"],
-        art: include_str!("ascii/artix.txt"),
+        art: include_str!("ascii/a/artix.txt"),
         palette: PALETTE_CYAN,
     },
     BuiltinLogo {
         name: "arcolinux",
         aliases: &["arco"],
-        art: include_str!("ascii/arcolinux.txt"),
+        art: include_str!("ascii/a/arco.txt"),
         palette: PALETTE_BLUE,
     },
     BuiltinLogo {
         name: "slackware",
         aliases: &["slack"],
-        art: include_str!("ascii/slackware.txt"),
+        art: include_str!("ascii/s/slackware.txt"),
         palette: PALETTE_RED,
     },
     BuiltinLogo {
         name: "devuan",
         aliases: &[],
-        art: include_str!("ascii/devuan.txt"),
+        art: include_str!("ascii/d/devuan.txt"),
         palette: PALETTE_BLUE,
     },
     BuiltinLogo {
         name: "mageia",
         aliases: &["mageialinux"],
-        art: include_str!("ascii/mageia.txt"),
+        art: include_str!("ascii/m/mageia.txt"),
         palette: PALETTE_MAGENTA,
     },
     BuiltinLogo {
         name: "solus",
         aliases: &["soluslinux"],
-        art: include_str!("ascii/solus.txt"),
+        art: include_str!("ascii/s/solus.txt"),
         palette: PALETTE_BLUE,
     },
     BuiltinLogo {
         name: "deepin",
         aliases: &["deepinlinux"],
-        art: include_str!("ascii/deepin.txt"),
+        art: include_str!("ascii/d/deepin.txt"),
         palette: PALETTE_CYAN,
     },
     BuiltinLogo {
         name: "kdeneon",
         aliases: &["neon", "kde-neon"],
-        art: include_str!("ascii/kdeneon.txt"),
+        art: include_str!("ascii/k/kdeneon.txt"),
         palette: PALETTE_BLUE,
     },
     BuiltinLogo {
         name: "parrot",
         aliases: &["parrotsec"],
-        art: include_str!("ascii/parrot.txt"),
+        art: include_str!("ascii/p/parrot.txt"),
         palette: PALETTE_GREEN,
     },
     BuiltinLogo {
         name: "tails",
         aliases: &["tailslinux"],
-        art: include_str!("ascii/tails.txt"),
+        art: include_str!("ascii/t/tails.txt"),
         palette: PALETTE_CYAN,
     },
     BuiltinLogo {
         name: "bazzite",
         aliases: &["bazzite-linux"],
-        art: include_str!("ascii/bazzite.txt"),
+        art: include_str!("ascii/_/unknown.txt"),
         palette: PALETTE_BLUE,
     },
     BuiltinLogo {
         name: "steamos",
         aliases: &["steamdeck"],
-        art: include_str!("ascii/steamos.txt"),
+        art: include_str!("ascii/s/steamos.txt"),
         palette: PALETTE_WHITE,
     },
     BuiltinLogo {
         name: "puppy",
         aliases: &["puppylinux"],
-        art: include_str!("ascii/puppy.txt"),
+        art: include_str!("ascii/p/puppy.txt"),
         palette: PALETTE_YELLOW,
     },
     BuiltinLogo {
         name: "antix",
         aliases: &["anti-x"],
-        art: include_str!("ascii/antix.txt"),
+        art: include_str!("ascii/a/antix.txt"),
         palette: PALETTE_CYAN,
     },
     BuiltinLogo {
         name: "clearlinux",
         aliases: &["clear-linux"],
-        art: include_str!("ascii/clearlinux.txt"),
+        art: include_str!("ascii/c/clear_linux.txt"),
         palette: PALETTE_YELLOW,
     },
     BuiltinLogo {
         name: "blackarch",
         aliases: &["blackarchlinux"],
-        art: include_str!("ascii/blackarch.txt"),
+        art: include_str!("ascii/b/blackarch.txt"),
         palette: PALETTE_RED,
     },
     BuiltinLogo {
         name: "archcraft",
         aliases: &[],
-        art: include_str!("ascii/archcraft.txt"),
+        art: include_str!("ascii/a/archcraft.txt"),
         palette: PALETTE_CYAN,
     },
     BuiltinLogo {
         name: "peppermint",
         aliases: &["peppermintos"],
-        art: include_str!("ascii/peppermint.txt"),
+        art: include_str!("ascii/p/peppermint.txt"),
         palette: PALETTE_RED,
     },
     BuiltinLogo {
         name: "bodhi",
         aliases: &["bodhilinux"],
-        art: include_str!("ascii/bodhi.txt"),
+        art: include_str!("ascii/b/bodhi.txt"),
         palette: PALETTE_YELLOW,
     },
     BuiltinLogo {
         name: "haiku",
         aliases: &[],
-        art: include_str!("ascii/haiku.txt"),
+        art: include_str!("ascii/h/haiku.txt"),
         palette: PALETTE_GREEN,
     },
     BuiltinLogo {
         name: "solaris",
         aliases: &["sunos"],
-        art: include_str!("ascii/solaris.txt"),
+        art: include_str!("ascii/s/solaris.txt"),
         palette: PALETTE_YELLOW,
     },
     BuiltinLogo {
         name: "illumos",
         aliases: &[],
-        art: include_str!("ascii/illumos.txt"),
+        art: include_str!("ascii/o/omnios.txt"),
         palette: PALETTE_CYAN,
     },
     BuiltinLogo {
         name: "openindiana",
         aliases: &["oi"],
-        art: include_str!("ascii/openindiana.txt"),
+        art: include_str!("ascii/o/openindiana.txt"),
         palette: PALETTE_GREEN,
     },
     BuiltinLogo {
         name: "aix",
         aliases: &["ibm-aix"],
-        art: include_str!("ascii/aix.txt"),
+        art: include_str!("ascii/a/aix.txt"),
         palette: PALETTE_BLUE,
     },
     BuiltinLogo {
         name: "freedos",
         aliases: &["dos"],
-        art: include_str!("ascii/freedos.txt"),
+        art: include_str!("ascii/_/unknown.txt"),
         palette: PALETTE_CYAN,
     },
     BuiltinLogo {
         name: "reactos",
         aliases: &[],
-        art: include_str!("ascii/reactos.txt"),
+        art: include_str!("ascii/_/unknown.txt"),
         palette: PALETTE_BLUE,
     },
     BuiltinLogo {
         name: "plan9",
         aliases: &["plan-9"],
-        art: include_str!("ascii/plan9.txt"),
+        art: include_str!("ascii/_/unknown.txt"),
         palette: PALETTE_MAGENTA,
     },
     BuiltinLogo {
         name: "hurd",
         aliases: &["gnu-hurd"],
-        art: include_str!("ascii/hurd.txt"),
+        art: include_str!("ascii/_/unknown.txt"),
         palette: PALETTE_RED,
     },
     BuiltinLogo {
         name: "ios",
         aliases: &["iphoneos"],
-        art: include_str!("ascii/ios.txt"),
+        art: include_str!("ascii/_/unknown.txt"),
         palette: PALETTE_WHITE,
     },
     BuiltinLogo {
         name: "generic",
         aliases: &[],
-        art: include_str!("ascii/generic.txt"),
+        art: include_str!("ascii/_/unknown.txt"),
         palette: [
             "bright_green",
             "green",
