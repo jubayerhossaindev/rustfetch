@@ -41,7 +41,9 @@ for target in "${TARGETS[@]}"; do
         "$APPDIR/usr/share/applications" \
         "$APPDIR/usr/share/icons/hicolor/scalable/apps" \
         "$APPDIR/usr/share/man/man1" \
-        "$APPDIR/usr/share/doc/rustfetch"
+        "$APPDIR/usr/share/doc/rustfetch/third-party-licenses" \
+        "$APPDIR/usr/share/doc/rustfetch" \
+        "$APPDIR/usr/share/rustfetch/logos"
 
     # AppRun (entry point)
     cat > "$APPDIR/AppRun" <<'APPRUN_EOF'
@@ -84,6 +86,9 @@ ICON_EOF
     # Docs
     install -m 0644 README.md "$APPDIR/usr/share/doc/rustfetch/README"
     install -m 0644 LICENSE "$APPDIR/usr/share/doc/rustfetch/LICENSE"
+    install -m 0644 NOTICE "$APPDIR/usr/share/doc/rustfetch/NOTICE"
+    install -m 0644 THIRD_PARTY_LICENSES/FASTFETCH-MIT.txt "$APPDIR/usr/share/doc/rustfetch/third-party-licenses/FASTFETCH-MIT.txt"
+    bash scripts/install-logos.sh "$APPDIR/usr/share/rustfetch/logos"
     gzip -9n -c CHANGELOG.md > "$APPDIR/usr/share/doc/rustfetch/CHANGELOG.gz"
 
     OUT="$PWD/dist/rustfetch-${VERSION}-${target}.AppImage"
