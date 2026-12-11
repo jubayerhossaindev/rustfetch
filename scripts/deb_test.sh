@@ -51,9 +51,24 @@ check "bash completion present"      test -s "$T/root/usr/share/bash-completion/
 check "zsh completion present"       test -s "$T/root/usr/share/zsh/vendor-completions/_rustfetch"
 check "fish completion present"      test -s "$T/root/usr/share/fish/vendor_completions.d/rustfetch.fish"
 check "copyright mentions MIT"       grep -qi "license: MIT" "$T/root/usr/share/doc/rustfetch/copyright"
+check "RustFetch NOTICE present"      test -s "$T/root/usr/share/doc/rustfetch/NOTICE"
+check "Fastfetch MIT license present" test -s "$T/root/usr/share/doc/rustfetch/third-party-licenses/FASTFETCH-MIT.txt"
 check "changelog.gz valid"           test -s "$T/root/usr/share/doc/rustfetch/changelog.gz" \
                                      && gzip -t "$T/root/usr/share/doc/rustfetch/changelog.gz"
 check "md5sums present"              test -s "$T/root/DEBIAN/md5sums"
+
+echo "== vendored ASCII logo collection =="
+LOGO_COUNT="$(find "$T/root/usr/share/rustfetch/logos" -type f -name '*.txt' | wc -l | tr -d ' ')"
+check "all 534 nested logos present" test "$LOGO_COUNT" = 534
+LOGOS_OK=1
+while IFS= read -r -d '' source_file; do
+    relative_path="${source_file#src/logo/ascii/}"
+    package_file="$T/root/usr/share/rustfetch/logos/$relative_path"
+    if [ ! -f "$package_file" ] || ! cmp -s "$source_file" "$package_file"; then
+        echo "      logo mismatch: $relative_path"; LOGOS_OK=0
+    fi
+done < <(find src/logo/ascii -type f -name '*.txt' -print0)
+check "all packaged logos byte-identical to source" test "$LOGOS_OK" = 1
 
 echo "== md5sums manifest vs data files =="
 MD5_OK=1
