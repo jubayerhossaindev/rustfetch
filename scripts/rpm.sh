@@ -59,7 +59,18 @@ for arch in "${ARCHES[@]}"; do
         exit 1
     fi
     install -m 0644 "$rpm_path" "dist/rustfetch-$VERSION-1.$arch.rpm"
-    rpm -qpl "dist/rustfetch-$VERSION-1.$arch.rpm"
+    package="dist/rustfetch-$VERSION-1.$arch.rpm"
+    rpm -qpl "$package"
+    packaged_logo_count="$(rpm -qpl "$package" | grep -Ec '^/usr/share/rustfetch/logos/.+\.txt
+done
+
+echo "rpm.sh: all requested RPMs built and inspected."
+ || true)"
+    if [[ "$packaged_logo_count" -ne 534 ]]; then
+        echo "rpm.sh: expected 534 bundled logos, found $packaged_logo_count." >&2
+        exit 1
+    fi
+    test "$(rpm -qp --qf '%{ARCH}' "$package")" = "$arch"
 done
 
 echo "rpm.sh: all requested RPMs built and inspected."
