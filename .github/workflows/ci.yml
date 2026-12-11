@@ -193,7 +193,7 @@ jobs:
       - name: Install package verification tools
         run: |
           sudo apt-get update
-          sudo apt-get install --no-install-recommends -y zip unzip
+          sudo apt-get install --no-install-recommends -y zip unzip rpm
 
       - name: Download verified x86_64 musl binary
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
@@ -215,6 +215,117 @@ jobs:
 
       - name: Test Debian package contents and runtime
         run: bash scripts/deb_test.sh
+
+      - name: Build native x86_64 RPM
+        run: bash scripts/rpm.sh x86_64
+
+      - name: Verify RPM metadata and nested logo payload
+        shell: bash
+        run: |
+          set -euo pipefail
+          package="dist/rustfetch-0.1.0-1.x86_64.rpm"
+          test -s "$package"
+          rpm -qpi "$package"
+          rpm -qp --qf '%{ARCH}\n' "$package" | grep -qx x86_64
+          logo_count="$(rpm -qpl "$package" | grep -Ec '^/usr/share/rustfetch/logos/.+\.txt
+        shell: bash
+        run: |
+          set -euo pipefail
+          logo_count="$(find src/logo/ascii -type f -name '*.txt' | wc -l | tr -d ' ')"
+          test "$logo_count" -eq 534
+          cd dist
+          mapfile -t artifacts < <(find . -maxdepth 1 -type f ! -name SHA256SUMS -printf '%f\\n' | sort)
+          test "${#artifacts[@]}" -gt 0
+          sha256sum "${artifacts[@]}" > SHA256SUMS
+          sha256sum -c SHA256SUMS
+          echo "Verified $logo_count vendored ASCII files and ${#artifacts[@]} release files."
+
+      - name: Upload verified Linux release artifacts
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: linux-release-artifacts
+          path: dist/
+          if-no-files-found: error
+          retention-days: 30
+
+  release:
+    name: Publish GitHub Release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    needs: package-linux
+    if: startsWith(github.ref, 'refs/tags/v')
+    permissions:
+      contents: write
+    steps:
+      - name: Download verified Linux artifacts
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: linux-release-artifacts
+          path: dist
+
+      - name: Re-verify release checksums
+        run: cd dist && sha256sum -c SHA256SUMS
+
+      - name: Publish release
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60
+        with:
+          tag_name: ${{ github.ref_name }}
+          files: dist/*
+          generate_release_notes: true
+          fail_on_unmatched_files: true
+          draft: false
+          prerelease: false
+ || true)"
+          test "$logo_count" -eq 534
+          rpm -qpl "$package" | grep -q '/usr/share/doc/rustfetch/third-party-licenses/FASTFETCH-MIT.txt
+        shell: bash
+        run: |
+          set -euo pipefail
+          logo_count="$(find src/logo/ascii -type f -name '*.txt' | wc -l | tr -d ' ')"
+          test "$logo_count" -eq 534
+          cd dist
+          mapfile -t artifacts < <(find . -maxdepth 1 -type f ! -name SHA256SUMS -printf '%f\\n' | sort)
+          test "${#artifacts[@]}" -gt 0
+          sha256sum "${artifacts[@]}" > SHA256SUMS
+          sha256sum -c SHA256SUMS
+          echo "Verified $logo_count vendored ASCII files and ${#artifacts[@]} release files."
+
+      - name: Upload verified Linux release artifacts
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: linux-release-artifacts
+          path: dist/
+          if-no-files-found: error
+          retention-days: 30
+
+  release:
+    name: Publish GitHub Release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    needs: package-linux
+    if: startsWith(github.ref, 'refs/tags/v')
+    permissions:
+      contents: write
+    steps:
+      - name: Download verified Linux artifacts
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: linux-release-artifacts
+          path: dist
+
+      - name: Re-verify release checksums
+        run: cd dist && sha256sum -c SHA256SUMS
+
+      - name: Publish release
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60
+        with:
+          tag_name: ${{ github.ref_name }}
+          files: dist/*
+          generate_release_notes: true
+          fail_on_unmatched_files: true
+          draft: false
+          prerelease: false
+
 
       - name: Verify complete release manifest
         shell: bash
