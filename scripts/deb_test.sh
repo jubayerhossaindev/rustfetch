@@ -51,6 +51,7 @@ check "bash completion present"      test -s "$T/root/usr/share/bash-completion/
 check "zsh completion present"       test -s "$T/root/usr/share/zsh/vendor-completions/_rustfetch"
 check "fish completion present"      test -s "$T/root/usr/share/fish/vendor_completions.d/rustfetch.fish"
 check "copyright mentions MIT"       grep -qi "license: MIT" "$T/root/usr/share/doc/rustfetch/copyright"
+check "RustFetch LICENSE present"     test -s "$T/root/usr/share/doc/rustfetch/LICENSE"
 check "RustFetch NOTICE present"      test -s "$T/root/usr/share/doc/rustfetch/NOTICE"
 check "Fastfetch MIT license present" test -s "$T/root/usr/share/doc/rustfetch/third-party-licenses/FASTFETCH-MIT.txt"
 check "changelog.gz valid"           test -s "$T/root/usr/share/doc/rustfetch/changelog.gz" \
