@@ -81,6 +81,12 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
+
+Files: usr/share/rustfetch/logos/*
+Copyright: Fastfetch contributors
+License: MIT
+ The ASCII logo files are copied byte-for-byte from Fastfetch.
+ See usr/share/doc/rustfetch/third-party-licenses/FASTFETCH-MIT.txt.
 EOF
 
 cat > "$P/DEBIAN/control" <<EOF
